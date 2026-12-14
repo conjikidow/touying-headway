@@ -1,0 +1,524 @@
+name: CI
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+  push:
+    branches:
+      - 'main'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+permissions: {}
+
+env:
+  TYPST_TARGET_FILES: main.typ # Space-separated list of Typst entrypoint files
+
+jobs:
+  determine-changes:
+    name: Determine changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      github-actions: ${{ steps.changed-files.outputs.github_actions_any_modified }}
+      github-actions-ci: ${{ steps.changed-files.outputs.github_actions_ci_any_modified }}
+      pre-commit-config: ${{ steps.changed-files.outputs.pre_commit_config_any_modified }}
+      renovate-config: ${{ steps.changed-files.outputs.renovate_config_any_modified }}
+      json5: ${{ steps.changed-files.outputs.json5_any_modified }}
+      toml: ${{ steps.changed-files.outputs.toml_any_modified }}
+      yaml: ${{ steps.changed-files.outputs.yaml_any_modified }}
+      markdown: ${{ steps.changed-files.outputs.markdown_any_modified }}
+      typst: ${{ steps.changed-files.outputs.typst_any_modified }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Determine changed files
+        id: changed-files
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+        with:
+          output_renamed_files_as_deleted_and_added: true
+          files_yaml: |
+            github_actions:
+              - '.github/workflows/**'
+              - '.github/problem-matchers/actionlint.json'
+            github_actions_ci:
+              - '.github/workflows/ci.yaml'
+            pre_commit_config:
+              - '.pre-commit-config.yaml'
+            renovate_config:
+              - '.github/renovate.json5'
+            json5:
+              - '**/*.json5'
+              - '.github/problem-matchers/json5.json'
+            toml:
+              - '**/*.toml'
+            yaml:
+              - '**/*.yaml'
+              - '**/*.yml'
+              - '.yamllint.yaml'
+            markdown:
+              - '**/*.md'
+              - '.rumdl.toml'
+            typst:
+              - '**/*.typ'
+
+  lint-github-actions:
+    name: Lint GitHub Actions
+    needs: determine-changes
+    if: needs.determine-changes.outputs.github-actions == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.14'
+          enable-cache: false
+
+      - name: Lint GitHub Actions
+        env:
+          ACTIONLINT_VERSION: '1.7.12'
+          SHELLCHECK_PY_VERSION: '0.11.0.1'
+          SHELLCHECK_OPTS: --enable=require-double-brackets
+        run: |
+          go install "github.com/rhysd/actionlint/cmd/actionlint@v${ACTIONLINT_VERSION}"
+          uv tool install "shellcheck-py==${SHELLCHECK_PY_VERSION}"
+          echo '::add-matcher::.github/problem-matchers/actionlint.json'
+          "$(go env GOPATH)/bin/actionlint" -color -shellcheck="$(uv tool dir --bin)/shellcheck"
+
+  audit-zizmor:
+    name: Audit with zizmor
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.github-actions == 'true'
+      || needs.determine-changes.outputs.pre-commit-config == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Audit with zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 'v1.33.1'
+          advanced-security: false
+          annotations: true
+
+      - name: Audit with zizmor (SARIF upload)
+        if: >-
+          always()
+          && github.event_name == 'push'
+          && github.event.repository.private == false
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 'v1.33.1'
+          advanced-security: true
+
+  validate-renovate-config:
+    name: Validate Renovate config
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.renovate-config == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+
+      - name: Validate Renovate config
+        env:
+          LOG_FORMAT: json
+          RENOVATE_VERSION: '45.28.5'
+        run: |
+          npx --package="renovate@${RENOVATE_VERSION}" --yes renovate-config-validator \
+            --strict --no-global .github/renovate.json5 \
+            | jq --raw-output --arg file .github/renovate.json5 '
+                def escape: gsub("%"; "%25") | gsub("\r"; "%0D") | gsub("\n"; "%0A");
+                def level: if .level >= 50 then "ERROR" elif .level >= 40 then "WARN" else "INFO" end;
+                "\(level): \(.msg)",
+                (.err.message? // empty),
+                (.errors[]? | "::error file=\($file),title=\(.topic)::\(.topic): \(.message | escape)"),
+                (.warnings[]? | "::warning file=\($file),title=\(.topic)::\(.topic): \(.message | escape)"),
+                (select(.msg == "Config migration necessary")
+                  | "::warning file=\($file),title=\(.msg)::\(.msg): See the log for the diff.")
+              '
+
+  validate-json5:
+    name: Validate JSON5
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.json5 == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate JSON5
+        env:
+          JSON5_VERSION: '2.2.3'
+        run: |
+          echo '::add-matcher::.github/problem-matchers/json5.json'
+          exit_code=0
+          while IFS= read -r -d '' json5_file; do
+            npx --yes "json5@${JSON5_VERSION}" --validate "${json5_file}" 2>&1 \
+              | while IFS= read -r line; do
+                case "${line}" in
+                  'JSON5: '*) printf '%s: %s\n' "${json5_file}" "${line}" ;;
+                  *) printf '%s\n' "${line}" ;;
+                esac
+              done \
+              || exit_code=1
+          done < <(git ls-files -z '*.json5')
+          exit "${exit_code}"
+
+  format-toml:
+    name: Format TOML
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.toml == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Tombi
+        uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
+        with:
+          version: '1.12.0'
+
+      - name: Format TOML
+        run: tombi format --error-on-warnings
+
+      - name: Suggest TOML formatting
+        if: github.event_name == 'pull_request'
+        uses: reviewdog/action-suggester@fd22a83b1ebc13fd8aee5d57b06793fce6f20fb9 # v1.27.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tool_name: tombi-format
+          cleanup: false
+
+      - name: Check TOML formatting
+        run: |
+          git diff --name-only | while IFS= read -r file; do
+            echo "::error file=${file},title=tombi-format::File is not formatted. Run tombi format."
+          done
+          git diff --exit-code
+
+  lint-toml:
+    name: Lint TOML
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.toml == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Tombi
+        uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
+        with:
+          version: '1.12.0'
+
+      - name: Lint TOML
+        run: tombi lint --error-on-warnings --diagnostics-format=github
+
+  lint-yaml:
+    name: Lint YAML
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.yaml == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.14'
+          enable-cache: false
+
+      - name: Lint YAML
+        env:
+          YAMLLINT_VERSION: '1.38.0'
+        run: |
+          git ls-files -z '*.yaml' '*.yml' \
+            | xargs -0 -r uvx --from="yamllint==${YAMLLINT_VERSION}" yamllint --format=github --strict
+
+  lint-markdown:
+    name: Lint Markdown
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.markdown == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint Markdown
+        uses: rvben/rumdl@73309ec4f5dc4a9676f0b0f9ecab2ce8cb7ce714 # v0.4.1
+        with:
+          version: '0.4.1'
+          report-type: annotations
+
+  format-typst:
+    name: Format Typst
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.typst == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Format Typst
+        uses: typstyle-rs/typstyle-action@9d664ac8abb76b15bd98172d182e467e24f6de08 # v1.0.2
+
+      - name: Suggest Typst formatting
+        if: github.event_name == 'pull_request'
+        uses: reviewdog/action-suggester@fd22a83b1ebc13fd8aee5d57b06793fce6f20fb9 # v1.27.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tool_name: typstyle
+          cleanup: false
+
+      - name: Check Typst formatting
+        run: |
+          git diff --name-only | while IFS= read -r file; do
+            echo "::error file=${file},title=typstyle::File is not formatted. Run typstyle."
+          done
+          git diff --exit-code
+
+  build-typst:
+    name: Build Typst
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.typst == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        typst-version:
+          - '~0.12.0'
+          - '~0.13.0'
+          - '~0.14.2'
+          - '~0.15.0'
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: ${{ matrix.typst-version }}
+
+      - name: Build Typst
+        run: |
+          for file in ${TYPST_TARGET_FILES}; do
+            out="build/${file%.typ}.pdf"
+            mkdir -p "$(dirname "${out}")"
+            typst compile --root=. "${file}" "${out}"
+          done
+
+  check-spelling:
+    name: Check spelling
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check spelling
+        uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
+
+  lint-commit-messages:
+    name: Lint commit messages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install Commitizen
+        uses: commitizen-tools/setup-cz@96c75e6ae9632047f2c9b4025b9dd1624b40de8f # v0.9.1
+        with:
+          version: '4.20.1'
+          python-version: '3.x'
+
+      - name: Lint commit messages (push)
+        if: github.event_name == 'push'
+        env:
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if ! git cat-file -e "${PUSH_BEFORE_SHA}^{commit}" 2> /dev/null; then
+            echo '::notice title=cz check::Base commit unavailable (new branch or force push); skipping lint.'
+            exit 0
+          fi
+          cz check --rev-range="${PUSH_BEFORE_SHA}..${GITHUB_SHA}"
+
+      - name: Lint commit messages (pull request)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: cz check --rev-range="${PR_BASE_SHA}..${PR_HEAD_SHA}"
+
+  run-prek-hooks:
+    name: Run prek hooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run prek hooks
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+        with:
+          prek-version: 'v0.6.1'
+          extra-args: --skip=no-commit-to-branch --all-files
+
+  check-ci-results:
+    name: Check CI results
+    needs:
+      - determine-changes
+      - lint-github-actions
+      - audit-zizmor
+      - validate-renovate-config
+      - validate-json5
+      - format-toml
+      - lint-toml
+      - lint-yaml
+      - lint-markdown
+      - format-typst
+      - build-typst
+      - check-spelling
+      - lint-commit-messages
+      - run-prek-hooks
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check the job results
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          failed_jobs="$(jq --raw-output '
+              to_entries[]
+              | select(.value.result != "success" and .value.result != "skipped")
+              | "\(.key) finished with \(.value.result)."
+            ' <<< "${JOB_RESULTS}")"
+          if [[ -n ${failed_jobs} ]]; then
+            while IFS= read -r failed_job; do
+              echo "::error title=check-ci-results::${failed_job}"
+            done <<< "${failed_jobs}"
+            exit 1
+          fi

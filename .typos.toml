@@ -1,0 +1,9 @@
+[default.extend-words]
+typ = "typ"
+
+[files]
+extend-exclude = [
+  "*.bib",
+  ".git",
+]
+ignore-hidden = false

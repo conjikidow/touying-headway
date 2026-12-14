@@ -1,0 +1,76 @@
+---
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: fix-byte-order-marker
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-json
+        fail_fast: true
+      - id: pretty-format-json
+        args: [--autofix, --no-sort-keys]
+
+  - repo: https://github.com/crate-ci/typos
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba  # frozen: v1.53.0
+    hooks:
+      - id: typos
+
+  - repo: https://github.com/tombi-toml/tombi-pre-commit
+    rev: da554525c80511263760baeff0285b8c4b0810a3  # frozen: v1.12.0
+    hooks:
+      - id: tombi-format
+        args: [--error-on-warnings]
+
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: 0bed07a4161aeba394138efd3aa7ff0eb1e21e99  # frozen: v0.4.1
+    hooks:
+      - id: rumdl-check
+        args: [--fix]
+
+  - repo: https://github.com/typstyle-rs/pre-commit-typstyle
+    rev: 4e786df5b4b46bac58f9edc45e0f70bf93be492f  # frozen: v0.15.4
+    hooks:
+      - id: typstyle
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-illegal-windows-names
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-vcs-permalinks
+      - id: check-xml
+      - id: check-yaml
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: no-commit-to-branch
+
+  - repo: https://github.com/tombi-toml/tombi-pre-commit
+    rev: da554525c80511263760baeff0285b8c4b0810a3  # frozen: v1.12.0
+    hooks:
+      - id: tombi-lint
+        args: [--error-on-warnings]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--format=standard, --strict]
+
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: fb3d172721d67324b2b85cce07abe9caa3cea492  # frozen: v4.20.1
+    hooks:
+      - id: commitizen
+      - id: commitizen-branch
