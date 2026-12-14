@@ -190,6 +190,18 @@
       ],
     },
     {
+      matchFileNames: [
+        '.github/workflows/**',
+        '.pre-commit-config.yaml',
+      ],
+      matchDepNames: [
+        '!typst/typst',
+      ],
+      schedule: [
+        '* * 1 * *',
+      ],
+    },
+    {
       matchManagers: [
         'pre-commit',
       ],
@@ -212,15 +224,6 @@
         'commitizen-tools/commitizen',
       ],
       groupName: 'commitizen',
-    },
-    {
-      description: 'Update the Renovate that validates this config only weekly, as it releases several times a day',
-      extends: [
-        'schedule:weekly',
-      ],
-      matchDepNames: [
-        'renovatebot/renovate',
-      ],
     },
     {
       matchDepNames: [
