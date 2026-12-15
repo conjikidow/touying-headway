@@ -9,7 +9,7 @@
     } else if color == self.colors.primary {
       self.colors.on-primary
     } else {
-      self.colors.back
+      white
     }
     grid(
       columns: 1,
@@ -54,7 +54,7 @@
 // content-block
 // - title (string): The title of the block. Default is `none`.
 // - color (color or auto): The block color. Defaults to the theme primary color.
-// - title-color (color or auto): The title color. Defaults to on-primary for primary-colored blocks and back otherwise.
+// - title-color (color or auto): The title color. Defaults to on-primary for primary-colored blocks and white otherwise.
 // - it (content): The content of the block.
 #let content-block(
   title: none,
@@ -195,6 +195,7 @@
   let self = utils.merge-dicts(
     self,
     config-page(
+      fill: self.colors.background,
       header: header,
       footer: self => _footer(
         self,
@@ -297,7 +298,7 @@
     self,
     config-common(freeze-slide-counter: true),
     config-page(
-      fill: self.colors.back,
+      fill: self.colors.background,
       header: self => _titleless-header(
         self.store.logo-on-light,
         self.colors.foreground,
@@ -370,8 +371,7 @@
   section-background: auto,
   section-foreground: auto,
   footer-columns: (18%, 1fr, 18%),
-  footer-a: self => if not ("short-date" in self.info)
-    or self.info.short-date == auto {
+  footer-a: self => if not ("short-date" in self.info) or self.info.short-date == auto {
     self.info.date
   } else {
     self.info.short-date
@@ -462,7 +462,7 @@
       primary: rgb("#263c50"),
       secondary: rgb("#6d98b3"),
       accent: rgb("#a33732"),
-      back: white,
+      background: white,
       foreground: rgb("#18232e"),
       on-primary: white,
     ),
