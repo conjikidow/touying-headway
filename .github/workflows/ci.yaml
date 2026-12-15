@@ -20,9 +20,6 @@ defaults:
 
 permissions: {}
 
-env:
-  TYPST_TARGET_FILES: main.typ # Space-separated list of Typst entrypoint files
-
 jobs:
   determine-changes:
     name: Determine changes
@@ -405,11 +402,14 @@ jobs:
           typst-version: ${{ matrix.typst-version }}
 
       - name: Build Typst
+        env:
+          TYPST_TARGET_FILES: examples/main.typ # Space-separated list of Typst entrypoint files
         run: |
-          for file in ${TYPST_TARGET_FILES}; do
-            out="build/${file%.typ}.pdf"
-            mkdir -p "$(dirname "${out}")"
-            typst compile --root=. "${file}" "${out}"
+          read -r -a target_files <<< "${TYPST_TARGET_FILES}"
+          for file in "${target_files[@]}"; do
+            output_file="build/${file%.typ}.pdf"
+            mkdir -p "$(dirname "${output_file}")"
+            typst compile --root=. "${file}" "${output_file}"
           done
 
   check-spelling:
