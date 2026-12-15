@@ -1,0 +1,103 @@
+name: Test
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+  push:
+    branches:
+      - 'main'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+permissions: {}
+
+jobs:
+  determine-changes:
+    name: Determine changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      shared: ${{ steps.changed-files.outputs.shared_any_modified }}
+      layout: ${{ steps.changed-files.outputs.layout_any_modified }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Determine changed files
+        id: changed-files
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+        with:
+          output_renamed_files_as_deleted_and_added: true
+          files_yaml: |
+            shared:
+              - 'lib.typ'
+              - 'typst.toml'
+              - '.github/workflows/test.yaml'
+            layout:
+              - 'tests/layout/**'
+
+  test-typst-layout:
+    name: Test Typst layout
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.shared == 'true'
+      || needs.determine-changes.outputs.layout == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Tytanic
+        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
+        with:
+          tytanic-version: '0.4.1'
+
+      - name: Test the slide layout
+        run: tt run --no-fail-fast --expression='regex:^layout/'
+
+  check-test-results:
+    name: Check test results
+    needs:
+      - determine-changes
+      - test-typst-layout
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check the job results
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          failed_jobs="$(jq --raw-output '
+              to_entries[]
+              | select(.value.result != "success" and .value.result != "skipped")
+              | "\(.key) finished with \(.value.result)."
+            ' <<< "${JOB_RESULTS}")"
+          if [[ -n ${failed_jobs} ]]; then
+            while IFS= read -r failed_job; do
+              echo "::error title=check-test-results::${failed_job}"
+            done <<< "${failed_jobs}"
+            exit 1
+          fi
