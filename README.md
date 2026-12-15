@@ -1,112 +1,76 @@
-# typst-repository-template
+# Touying Headway
 
 [![Typst Version](https://img.shields.io/badge/typst-0.12%20%7C%200.13%20%7C%200.14%20%7C%200.15-239DAD.svg?style=flat&logo=typst&logoColor=white)](https://typst.app/)
 [![styled with typstyle](https://img.shields.io/badge/styled_with-typstyle-024a51.svg?style=flat)](https://github.com/typstyle-rs/typstyle)
 [![prek](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/j178/prek/master/docs/assets/badge-v0.json)](https://github.com/j178/prek)
 
-This is a template repository for Typst projects.
+Headway is a clean, configurable slide theme for [Touying](https://touying-typ.github.io/).
+Use Headway for short or long presentations, from brief project updates to full lectures and research talks.
 
-## Typst Package Setup
+## Getting started
 
-To develop a Typst package from this template, add a package manifest (`typst.toml`) to the repository root.
-See [Writing a package manifest](https://github.com/typst/packages/blob/main/docs/manifest.md) for its format.
-List the package's entrypoint, or a file that imports it, in `TYPST_TARGET_FILES`
-so that the CI compiles the package (see [CI Setup](#ci-setup)).
-If you set the minimum compiler version, choose one that the CI checks, as listed in the Typst version badge.
-
-To have the [version bumping](#version-bumping-by-labels) update the manifest's version as well, add the following to `.bumpversion.toml`:
-
-```toml
-[[tool.bumpversion.files]]
-filename = "typst.toml"
-search = 'version = "{current_version}"'
-replace = 'version = "{new_version}"'
-```
-
-## GitHub Actions Permissions Setup
-
-The version-bump workflow creates pull requests, which requires the following setting to be enabled:
-
-1. Go to the **Settings** tab of your repository.
-2. On the left-hand menu, select **Actions/General**.
-3. Under the **Workflow permissions** section, enable **`Allow GitHub Actions to create and approve pull requests`**.
-4. Save the changes.
-
-## CI Setup
-
-The CI workflow compiles the main Typst source files.
-You can specify their paths as a space-separated list in the `TYPST_TARGET_FILES` variable of [`ci.yaml`](.github/workflows/ci.yaml):
-
-```yaml
-env:
-  TYPST_TARGET_FILES: main.typ another.typ
-```
-
-## Required Status Check
-
-The CI workflow ends with a `Check CI results` job, which fails if any other job in the workflow failed or was cancelled.
-Require this single check in a branch ruleset for the default branch instead of listing each CI job.
-
-When you add a job to `.github/workflows/ci.yaml`, also add it to the `needs` of `check-ci-results`.
-Otherwise, the new job does not block merging when it fails.
-
-If you squash-merge pull requests with the pull request title as the commit message,
-also require the `Lint pull request title` check.
-
-## Pre-commit Hooks Setup
-
-This template recommends using [`prek`](https://prek.j178.dev) (a faster, drop-in alternative to [`pre-commit`](https://pre-commit.com)).
-
-Install `prek` by following its [installation guide](https://prek.j178.dev/installation/), then install the hooks:
+Compile the [example presentation](examples/main.typ) from the repository root.
 
 ```sh
-prek install
+typst compile --root=. examples/main.typ
 ```
 
-If you prefer `pre-commit`, [install it](https://pre-commit.com/#install) and run:
+To start your own deck, create a Typst file at the repository root and import `lib.typ`.
 
-```sh
-pre-commit install
+```typ
+#import "lib.typ": *
+
+#show: headway-theme.with(
+  config-info(title: [Project Update], author: [Sample Author]),
+)
+
+#title-slide()
+
+= Project Overview
+
+== Highlights
+
+Summarize the latest results here.
 ```
 
-The hook types to install are set by `default_install_hook_types` in `.pre-commit-config.yaml`.
+## Slide layout
 
-## Commit Message Linting with Commitizen
+Regular slides place the title and an optional logo in the header, with a footer at the bottom.
+A thin line below the header separates it from the body and shows progress through the deck.
+Set `progress-bar: false` to hide the line.
 
-This template repository enforces [Conventional Commits](https://www.conventionalcommits.org) in pre-commit hooks and CI,
-so your commit messages must follow that format.
+Both section options default to `true` and can be set independently in `headway-theme.with`.
 
-You can maintain Conventional Commits manually, but automation tools such as Commitizen or cz-git can help.
-Any tool is fine, but this repository uses [commitizen-tools/commitizen](https://github.com/commitizen-tools/commitizen)
-for checks, so it is recommended.
+- `section-title-header` shows the section name above the slide title.
+- `section-title-page` inserts a divider slide at the start of each section.
 
-Install Commitizen:
+For a short talk, set both to `false` for a compact header and a continuous deck.
+For longer presentations, section names and dividers help the audience follow the structure.
 
-```sh
-uv tool install commitizen
-```
+The footer shows the slide number and can also display the presentation title and date.
+Set `short-title` or `short-date` in `config-info` to use shorter versions in the footer.
 
-Use Commitizen instead of `git commit`:
+Use `aspect-ratio` to choose the slide proportions, and `textfont` and `fontsize` to set the typeface and base size.
 
-```sh
-cz commit
-```
+## Branding
 
-For more details, see [Commitizen documentation](https://commitizen-tools.github.io/commitizen).
+Use `config-colors` to change the palette.
 
-## Version Bumping by Labels
+- `primary` sets the color of the section band, footer, and filled part of the progress line.
+- `secondary` supplies the base color for the unfilled part of the progress line.
+- `accent` colors alerts.
+- `background` sets the background color for the cover and regular slides.
+- `foreground` sets the main text color.
+- `on-primary` sets the text color on the section band and footer and in `content-block` titles that use `primary`.
 
-This repository is configured to automatically bump the version
-when a pull request is merged with one of the following labels:
+Block titles use white by default when the block uses a color other than `primary`.
+Use `content-block(title-color: ...)` to override the title color.
 
-- `update::major`
-- `update::minor`
-- `update::patch`
+Pass Typst content such as `image("logo.svg")` to `logo-on-light` for the cover and compact slide headers.
+Use `logo-on-dark` for section name bands.
+Both logos are optional and scale down to fit within `1.7em` in height and one third of the slide width.
 
-Simply add one of these labels to your pull request before merging.
-A new pull request for the version bump will be automatically created.
-
-The version number is managed via the `.bumpversion.toml` file in the repository root.
-If your project also defines its version in other files, add them to `.bumpversion.toml`.
-
-For more details, see [conjikidow/bump-version-action](https://github.com/conjikidow/bump-version-action).
+Section dividers use `primary` for the fill, `on-primary` for text, and `logo-on-dark` by default.
+Use `section-background` to set the fill, `section-foreground` to set the text color, and `section-logo` to set the logo.
+For example, pass `section-background: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.
+Set `section-logo: none` to omit the logo on dividers.
