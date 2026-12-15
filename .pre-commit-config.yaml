@@ -38,6 +38,7 @@ repos:
     rev: 4e786df5b4b46bac58f9edc45e0f70bf93be492f  # frozen: v0.15.4
     hooks:
       - id: typstyle
+        args: [--inplace, --line-width=120]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0

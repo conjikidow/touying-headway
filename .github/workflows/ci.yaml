@@ -356,6 +356,8 @@ jobs:
 
       - name: Format Typst
         uses: typstyle-rs/typstyle-action@9d664ac8abb76b15bd98172d182e467e24f6de08 # v1.0.2
+        with:
+          opts: --inplace --line-width=120
 
       - name: Suggest Typst formatting
         if: github.event_name == 'pull_request'
