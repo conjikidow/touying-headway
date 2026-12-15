@@ -160,6 +160,19 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
+        'jobs.*.steps[$substringBefore(uses, "@") = "typst-community/setup-tytanic"].{ "currentValue": with.`tytanic-version` }',
+      ],
+      depNameTemplate: 'typst-community/tytanic',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      customType: 'jsonata',
+      managerFilePatterns: [
+        '/^\\.github/workflows/.*\\.ya?ml$/',
+      ],
+      fileFormat: 'yaml',
+      matchStrings: [
         'jobs.*.steps[$exists(env.YAMLLINT_VERSION)].{ "currentValue": env.YAMLLINT_VERSION }',
       ],
       depNameTemplate: 'adrienverge/yamllint',
@@ -190,11 +203,13 @@
       ],
     },
     {
+      description: 'Schedule routine development tool updates monthly while allowing Typst and Tytanic version updates throughout the month',
       matchFileNames: [
         '.github/workflows/**',
         '.pre-commit-config.yaml',
       ],
       matchDepNames: [
+        '!typst-community/tytanic',
         '!typst/typst',
       ],
       schedule: [
