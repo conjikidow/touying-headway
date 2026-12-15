@@ -66,11 +66,12 @@ Use `config-colors` to change the palette.
 Block titles use white by default when the block uses a color other than `primary`.
 Use `content-block(title-color: ...)` to override the title color.
 
-Pass Typst content such as `image("logo.svg")` to `logo-on-light` for the cover and compact slide headers.
-Use `logo-on-dark` for section name bands.
-Both logos are optional and scale down to fit within `1.7em` in height and one third of the slide width.
+Pass Typst content such as `image("logo.svg")` to `logo` to show it on the cover, slide headers, and section dividers.
+Use `section-header-logo` to override the logo in the section name band.
+Use `section-divider-logo` to override the logo on dividers, which inherit `section-header-logo` by default.
+Set either override to `none` to hide the logo there.
+Logos scale down to fit within `1.7em` in height and one third of the slide width.
 
-Section dividers use `primary` for the fill, `on-primary` for text, and `logo-on-dark` by default.
-Use `section-background` to set the fill, `section-foreground` to set the text color, and `section-logo` to set the logo.
+Section dividers use `primary` for the fill and `on-primary` for text by default.
+Use `section-background` to set the fill and `section-foreground` to set the text color.
 For example, pass `section-background: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.
-Set `section-logo: none` to omit the logo on dividers.

@@ -134,7 +134,10 @@
                 ),
               ),
             ),
-            _header-logo-slot(self.store.logo-on-dark, self.colors.on-primary),
+            _header-logo-slot(
+              self.store.section-header-logo,
+              self.colors.on-primary,
+            ),
           ),
         ),
         block(
@@ -179,7 +182,7 @@
                 ),
               ),
             ),
-            _header-logo-slot(self.store.logo-on-light, self.colors.foreground),
+            _header-logo-slot(self.store.logo, self.colors.foreground),
           ),
         ),
         if self.store.progress-bar {
@@ -300,7 +303,7 @@
     config-page(
       fill: self.colors.background,
       header: self => _titleless-header(
-        self.store.logo-on-light,
+        self.store.logo,
         self.colors.foreground,
       ),
     ),
@@ -317,11 +320,6 @@
     self.colors.on-primary
   } else {
     self.store.section-foreground
-  }
-  let logo = if self.store.section-logo == auto {
-    self.store.logo-on-dark
-  } else {
-    self.store.section-logo
   }
   let slide-body = {
     align(
@@ -348,7 +346,10 @@
       } else {
         self.store.section-background
       },
-      header: self => _titleless-header(logo, foreground),
+      header: self => _titleless-header(
+        self.store.section-divider-logo,
+        foreground,
+      ),
       footer: self => _footer(self, none, foreground),
     ),
   )
@@ -365,9 +366,9 @@
   section-title: auto,
   section-title-header: true,
   section-title-page: true,
-  logo-on-light: none,
-  logo-on-dark: none,
-  section-logo: auto,
+  logo: none,
+  section-header-logo: auto,
+  section-divider-logo: auto,
   section-background: auto,
   section-foreground: auto,
   footer-columns: (18%, 1fr, 18%),
@@ -397,6 +398,8 @@
   } else {
     section-title-page
   }
+  if section-header-logo == auto { section-header-logo = logo }
+  if section-divider-logo == auto { section-divider-logo = section-header-logo }
   show: touying-slides.with(
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),
@@ -474,9 +477,9 @@
       footer-a: footer-a,
       footer-b: footer-b,
       footer-c: footer-c,
-      logo-on-light: logo-on-light,
-      logo-on-dark: logo-on-dark,
-      section-logo: section-logo,
+      logo: logo,
+      section-header-logo: section-header-logo,
+      section-divider-logo: section-divider-logo,
       section-background: section-background,
       section-foreground: section-foreground,
     ),
