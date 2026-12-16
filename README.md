@@ -51,7 +51,7 @@ The footer shows the slide number and can also display the presentation title an
 Set `short-title` or `short-date` in `config-info` to use shorter versions in the footer.
 Use `footer-left`, `footer-center`, and `footer-right` to customize the contents of the footer.
 
-Use `aspect-ratio` to choose the slide proportions, and `textfont` and `fontsize` to set the typeface and base size.
+Use `aspect-ratio` to choose the slide proportions, and `font` and `font-size` to set the typeface and base size.
 
 ## Branding
 

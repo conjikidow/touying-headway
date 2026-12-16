@@ -360,8 +360,8 @@
 #let headway-theme(
   aspect-ratio: "16-9",
   language: "en",
-  textfont: none,
-  fontsize: 24pt,
+  font: none,
+  font-size: 24pt,
   progress-bar: true,
   section-header: true,
   section-divider: true,
@@ -408,10 +408,10 @@
     ),
     config-methods(
       init: (self: none, body) => {
-        set text(font: textfont) if textfont != none
+        set text(font: font) if font != none
         set text(
           lang: language,
-          size: fontsize,
+          size: font-size,
           fill: self.colors.foreground,
         )
         show heading: set text(fill: self.colors.foreground)
