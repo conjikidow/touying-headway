@@ -100,9 +100,9 @@
   grid(
     columns: self.store.footer-columns,
     rows: (1.5em, auto),
-    cell(alignment: left, utils.call-or-display(self, self.store.footer-a)),
-    cell(utils.call-or-display(self, self.store.footer-b)),
-    cell(alignment: right, utils.call-or-display(self, self.store.footer-c)),
+    cell(alignment: left, utils.call-or-display(self, self.store.footer-left)),
+    cell(utils.call-or-display(self, self.store.footer-center)),
+    cell(alignment: right, utils.call-or-display(self, self.store.footer-right)),
   )
 }
 
@@ -371,17 +371,17 @@
   section-divider-fill: auto,
   section-divider-foreground: auto,
   footer-columns: (18%, 1fr, 18%),
-  footer-a: self => if not ("short-date" in self.info) or self.info.short-date == auto {
+  footer-left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
     self.info.date
   } else {
     self.info.short-date
   },
-  footer-b: self => if self.info.short-title == auto {
+  footer-center: self => if self.info.short-title == auto {
     self.info.title
   } else {
     self.info.short-title
   },
-  footer-c: self => {
+  footer-right: self => {
     context utils.slide-counter.display() + " / " + utils.last-slide-number
   },
   ..args,
@@ -459,9 +459,9 @@
       section-header: section-header,
       section-divider: section-divider,
       footer-columns: footer-columns,
-      footer-a: footer-a,
-      footer-b: footer-b,
-      footer-c: footer-c,
+      footer-left: footer-left,
+      footer-center: footer-center,
+      footer-right: footer-right,
       logo: logo,
       section-header-logo: section-header-logo,
       section-divider-logo: section-divider-logo,
