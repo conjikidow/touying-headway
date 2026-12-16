@@ -2,8 +2,8 @@
 
 #show: headway-theme.with(
   aspect-ratio: sys.inputs.at("aspect-ratio", default: "16-9"),
-  section-title-header: sys.inputs.at("section-title-header", default: "true") == "true",
-  section-title-page: sys.inputs.at("section-title-page", default: "true") == "true",
+  section-header: sys.inputs.at("section-header", default: "true") == "true",
+  section-divider: sys.inputs.at("section-divider", default: "true") == "true",
   config-info(title: [Layout Test], short-title: [Layout]),
 )
 

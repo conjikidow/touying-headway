@@ -1,5 +1,5 @@
 /// [input: aspect-ratio=16-9]
-/// [input: section-title-header=false]
-/// [input: section-title-page=false]
+/// [input: section-header=false]
+/// [input: section-divider=false]
 
 #include "../layout.typ"

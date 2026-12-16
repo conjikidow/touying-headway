@@ -115,7 +115,7 @@
 ) = touying-slide-wrapper(self => {
   let header(self) = {
     set align(top)
-    if self.store.section-title-header {
+    if self.store.section-header {
       grid(
         rows: (auto, auto, auto),
         row-gutter: 5mm,
@@ -295,7 +295,7 @@
         }
       },
     )
-    if self.store.section-title-header { v(1.8em) }
+    if self.store.section-header { v(1.8em) }
   }
   self = utils.merge-dicts(
     self,
@@ -316,10 +316,10 @@
   numbered: true,
   body,
 ) = touying-slide-wrapper(self => {
-  let foreground = if self.store.section-foreground == auto {
+  let foreground = if self.store.section-divider-foreground == auto {
     self.colors.on-primary
   } else {
-    self.store.section-foreground
+    self.store.section-divider-foreground
   }
   let slide-body = {
     align(
@@ -336,15 +336,15 @@
         )
       },
     )
-    if self.store.section-title-header { v(1.8em) }
+    if self.store.section-header { v(1.8em) }
   }
   self = utils.merge-dicts(
     self,
     config-page(
-      fill: if self.store.section-background == auto {
+      fill: if self.store.section-divider-fill == auto {
         self.colors.primary
       } else {
-        self.store.section-background
+        self.store.section-divider-fill
       },
       header: self => _titleless-header(
         self.store.section-divider-logo,
@@ -363,14 +363,13 @@
   textfont: none,
   fontsize: 24pt,
   progress-bar: true,
-  section-title: auto,
-  section-title-header: true,
-  section-title-page: true,
+  section-header: true,
+  section-divider: true,
   logo: none,
   section-header-logo: auto,
   section-divider-logo: auto,
-  section-background: auto,
-  section-foreground: auto,
+  section-divider-fill: auto,
+  section-divider-foreground: auto,
   footer-columns: (18%, 1fr, 18%),
   footer-a: self => if not ("short-date" in self.info) or self.info.short-date == auto {
     self.info.date
@@ -388,16 +387,6 @@
   ..args,
   body,
 ) = {
-  let resolved-section-title-header = if section-title != auto {
-    section-title
-  } else {
-    section-title-header
-  }
-  let resolved-section-title-page = if section-title != auto {
-    section-title
-  } else {
-    section-title-page
-  }
   if section-header-logo == auto { section-header-logo = logo }
   if section-divider-logo == auto { section-divider-logo = section-header-logo }
   show: touying-slides.with(
@@ -406,18 +395,14 @@
       header-ascent: 0em,
       footer-descent: 0em,
       margin: (
-        top: if resolved-section-title-header { 4.8em } else { 3em },
+        top: if section-header { 4.8em } else { 3em },
         bottom: 1.25em,
         x: 1em,
       ),
     ),
     config-common(
       slide-fn: slide,
-      new-section-slide-fn: if resolved-section-title-page {
-        new-section-slide
-      } else {
-        none
-      },
+      new-section-slide-fn: if section-divider { new-section-slide } else { none },
       receive-body-for-new-section-slide-fn: true,
       show-strong-with-alert: false,
     ),
@@ -471,8 +456,8 @@
     ),
     config-store(
       progress-bar: progress-bar,
-      section-title-header: resolved-section-title-header,
-      section-title-page: resolved-section-title-page,
+      section-header: section-header,
+      section-divider: section-divider,
       footer-columns: footer-columns,
       footer-a: footer-a,
       footer-b: footer-b,
@@ -480,8 +465,8 @@
       logo: logo,
       section-header-logo: section-header-logo,
       section-divider-logo: section-divider-logo,
-      section-background: section-background,
-      section-foreground: section-foreground,
+      section-divider-fill: section-divider-fill,
+      section-divider-foreground: section-divider-foreground,
     ),
     ..args,
   )

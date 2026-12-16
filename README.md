@@ -41,8 +41,8 @@ Set `progress-bar: false` to hide the line.
 
 Both section options default to `true` and can be set independently in `headway-theme.with`.
 
-- `section-title-header` shows the section name above the slide title.
-- `section-title-page` inserts a divider slide at the start of each section.
+- `section-header` shows the section name above the slide title.
+- `section-divider` inserts a divider slide at the start of each section.
 
 For a short talk, set both to `false` for a compact header and a continuous deck.
 For longer presentations, section names and dividers help the audience follow the structure.
@@ -73,5 +73,5 @@ Set either override to `none` to hide the logo there.
 Logos scale down to fit within `1.7em` in height and one third of the slide width.
 
 Section dividers use `primary` for the fill and `on-primary` for text by default.
-Use `section-background` to set the fill and `section-foreground` to set the text color.
-For example, pass `section-background: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.
+Use `section-divider-fill` to set the fill and `section-divider-foreground` to set the text color.
+For example, pass `section-divider-fill: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.

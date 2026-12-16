@@ -1,8 +1,8 @@
 #import "../lib.typ": *
 
 #show: headway-theme.with(
-  section-title-header: true,
-  section-title-page: true,
+  section-header: true,
+  section-divider: true,
   config-info(
     title: [Introducing Touying Headway],
     short-title: [Headway],
@@ -28,8 +28,8 @@ The footer sits at the bottom.
 #table(
   columns: (auto, 1fr),
   table.header([Setting], [Effect]),
-  [`section-title-header`], [Show the section name in the header.],
-  [`section-title-page`], [Insert a divider at the start of each section.],
+  [`section-header`], [Show the section name in the header.],
+  [`section-divider`], [Insert a divider at the start of each section.],
 )
 
 Both settings can be switched independently.
@@ -40,7 +40,7 @@ Both settings can be switched independently.
 
 - Set the palette with `config-colors`.
 - Supply logos for light and dark backgrounds.
-- Set the section divider fill with `section-background`.
+- Set the section divider fill with `section-divider-fill`.
 
 == Emphasize a Takeaway
 
