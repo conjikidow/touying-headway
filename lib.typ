@@ -85,16 +85,17 @@
   },
 ))
 
-#let _footer(self, fill, foreground) = {
+#let _footer(self, fill, foreground) = context {
+  let footer-direction = text.dir
   set align(center + bottom)
-  set text(size: .5em)
+  set text(size: .5em, dir: ltr)
   let cell(alignment: center, it) = rect(
     width: 100%,
     height: 100%,
     inset: 5mm,
     outset: 0mm,
     stroke: none,
-    align(alignment + horizon, text(fill: foreground, it)),
+    align(alignment + horizon, text(fill: foreground, dir: footer-direction, it)),
   )
   show: block.with(width: 100%, height: auto, fill: fill)
   grid(
