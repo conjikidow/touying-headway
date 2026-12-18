@@ -21,7 +21,10 @@ To start your own deck, create a Typst file at the repository root and import `l
 #import "lib.typ": *
 
 #show: headway-theme.with(
-  config-info(title: [Project Update], author: [Sample Author]),
+  config-info(
+    title: [Project Update],
+    author: [Sample Author],
+  ),
 )
 
 #title-slide()
@@ -38,6 +41,35 @@ Summarize the latest results here.
 Pass theme options as named arguments to `headway-theme.with(...)`.
 Pass `config-colors(...)` and `config-info(...)` as positional arguments in the same call.
 **Paint** means a Typst color, gradient, or tiling.
+
+```typ
+#show: headway-theme.with(
+  logo: (
+    main: image("institution-logo.svg"),
+    section-header: image("institution-logo-white.svg"),
+  ),
+  section-divider-background: gradient.linear(navy, teal, angle: 45deg),
+  section-divider-foreground: white,
+  footer: (
+    columns: (24%, 1fr, 18%),
+    left: [Quarterly review],
+    center: self => self.info.author,
+  ),
+  aspect-ratio: "4-3",
+  font-size: 22pt,
+  config-colors(
+    primary: rgb("#234359"),
+    secondary: rgb("#4e809b"),
+    accent: rgb("#973d5f"),
+  ),
+  config-info(
+    title: [Project Update],
+    author: [Sample Author],
+    institution: [Sample Institution],
+    date: datetime.today(),
+  ),
+)
+```
 
 ### Theme options
 
@@ -105,6 +137,22 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 - `color`: [Color or `auto`] Base color for the block (default: `auto`, which uses `primary`).
 - `title-color`: [Paint or `auto`] Heading fill (default: `auto`, which uses `on-primary` on `primary`, otherwise `white`).
 - Body: [Content] Block contents (required positional argument).
+
+```typ
+#content-block(title: [Key result])[
+  The prototype reduced processing time by 20%.
+]
+```
+
+```typ
+#content-block(
+  title: [Next step],
+  color: rgb("#cbe3d4"),
+  title-color: rgb("#234535"),
+)[
+  Run the same benchmark on a larger dataset.
+]
+```
 
 ### Alerts
 
