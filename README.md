@@ -33,49 +33,80 @@ To start your own deck, create a Typst file at the repository root and import `l
 Summarize the latest results here.
 ```
 
-## Slide layout
+## Configuration
 
-Regular slides place the title and an optional logo in the header, with a footer at the bottom.
-A thin line below the header separates it from the body and shows progress through the deck.
-Set `progress-bar: false` to hide the line.
+Pass theme options as named arguments to `headway-theme.with(...)`.
+Pass `config-colors(...)` and `config-info(...)` as positional arguments in the same call.
+**Paint** means a Typst color, gradient, or tiling.
 
-Both section options default to `true` and can be set independently in `headway-theme.with`.
+### Theme options
 
-- `section-header` shows the section name above the slide title.
-- `section-divider` inserts a divider slide at the start of each section.
+- `logo`: [Dictionary] Logos by placement (defaults listed below).
+  - `main`: [Content or `none`] Logo on the cover and in regular slide headers (default: `none`).
+  - `section-header`: [Content, `none`, or `auto`] Section band logo (default: `auto`, which inherits `main`).
+  - `section-divider`: [Content, `none`, or `auto`] Divider logo (default: `auto`, which inherits `section-header`).
+- `section-divider-background`: [Paint, `none`, or `auto`] Divider fill (default: `auto`, which uses `primary`).
+- `section-divider-foreground`: [Paint or `auto`] Divider text fill (default: `auto`, which uses `on-primary`).
+- `footer`: [Dictionary] Footer layout and content (defaults listed below).
+  - `columns`: [Array of widths] Widths of the left, center, and right columns (default: `(18%, 1fr, 18%)`).
+  - `left`: [Content, function, or `none`] Left column content (default: `short-date` if set, otherwise `date`).
+  - `center`: [Content, function, or `none`] Center column content (default: `short-title` if set, otherwise `title`).
+  - `right`: [Content, function, or `none`] Right column content (default: current / total slide count).
+- `font`: [String, array, or `none`] Font families (default: `none`, which keeps the current font).
+- `aspect-ratio`: [String] Slide proportions in `"W-H"` format (default: `"16-9"`).
+- `language`: [String] Typst text language (default: `"en"`).
+- `font-size`: [Length] Base text size (default: `24pt`).
+- `progress-bar`: [Boolean] Show the progress line below the header (default: `true`).
+- `section-header`: [Boolean] Show the section name above the slide title (default: `true`).
+- `section-divider`: [Boolean] Insert a slide at the start of each section (default: `true`).
 
-For a short talk, set both to `false` for a compact header and a continuous deck.
-For longer presentations, section names and dividers help the audience follow the structure.
-
-The footer shows the slide number and can also display the presentation title and date.
-Set `short-title` or `short-date` in `config-info` to use shorter versions in the footer.
-Use `columns`, `left`, `center`, and `right` in the `footer` dictionary to customize the footer.
-For example, `footer: (center: none)` hides the center content.
-
-Use `aspect-ratio` to choose the slide proportions, and `font` and `font-size` to set the typeface and base size.
-
-## Branding
-
-Use `config-colors` to change the palette.
-
-- `primary` sets the color of the section band, footer, and filled part of the progress line.
-- `secondary` supplies the base color for the unfilled part of the progress line.
-- `accent` colors alerts.
-- `background` sets the background color for the cover and regular slides.
-- `foreground` sets the main text color.
-- `on-primary` sets the text color on the section band and footer and in `content-block` titles that use `primary`.
-- `block-body-foreground` sets the body text color inside `content-block` and defaults to black.
-
-Block titles use white by default when the block uses a color other than `primary`.
-Use `content-block(title-color: ...)` to override the title color.
-Use `#set text(fill: ...)` inside a block to override its body text color.
-
-Use `logo: (main: image("logo.svg"))` to show a logo on the cover, slide headers, and section dividers.
-The `section-header` key in `logo` defaults to `main` and controls the logo in the section name band.
-The `section-divider` key in `logo` defaults to `section-header` and controls the logo on dividers.
-Set either override to `none` to hide the logo there.
+For example, `logo: (main: image("logo.svg"))` supplies a logo for all placements.
+Use `none` to hide a logo at a placement.
 Logos scale down to fit within `1.7em` in height and one third of the slide width.
 
-Section dividers use `primary` for the background and `on-primary` for text by default.
-Use `section-divider-background` to set the fill and `section-divider-foreground` to set the text color.
-For example, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.
+For a gradient divider background, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
+
+Footer functions receive the Touying slide configuration as `self`.
+For example, `footer: (center: self => self.info.author)` displays the author in the center column.
+Use `footer: (center: none)` to hide the center content and keep the other defaults.
+
+For a compact header and a continuous deck, set both `section-header` and `section-divider` to `false`.
+
+### Colors
+
+Pass these fields to `config-colors(...)`.
+
+- `primary`: [Color] Section band, footer, and filled progress line (default: `rgb("#263c50")`).
+- `secondary`: [Color] Base color of the unfilled progress line (default: `rgb("#6d98b3")`).
+- `accent`: [Paint] Alert text (default: `rgb("#a33732")`).
+- `background`: [Paint or `none`] Cover and regular slide backgrounds (default: `white`).
+- `foreground`: [Paint] Main text (default: `rgb("#18232e")`).
+- `on-primary`: [Paint] Section band and footer text, and block titles on `primary` (default: `white`).
+- `block-body-foreground`: [Paint] Block body text (default: `black`).
+
+### Presentation information
+
+Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.io/docs/reference/configs/config-info).
+
+- `title`: [Content or `none`] Presentation title (default: `none`).
+- `subtitle`: [Content or `none`] Subtitle on the cover (default: `none`).
+- `author`: [Content or `none`] Author on the cover (default: `none`).
+- `institution`: [Content or `none`] Institution on the cover (default: `none`).
+- `contact`: [Content or `none`] Contact information on the cover (default: `none`).
+- `date`: [Datetime, content, or `none`] Presentation date (default: `none`).
+- `short-title`: [Content or `auto`] Title in the default footer (default: `auto`, which uses `title`).
+- `short-date`: [Content or `auto`] Date in the default footer (uses `date` when omitted or set to `auto`).
+
+## Slide content
+
+### Content blocks
+
+- `title`: [Content or `none`] Optional block heading (default: `none`).
+- `color`: [Color or `auto`] Base color for the block (default: `auto`, which uses `primary`).
+- `title-color`: [Paint or `auto`] Heading fill (default: `auto`, which uses `on-primary` on `primary`, otherwise `white`).
+- Body: [Content] Block contents (required positional argument).
+
+### Alerts
+
+Use `#alert[Important point]` to highlight inline text.
+Alerts use the `accent` color from `config-colors(...)`.
