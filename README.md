@@ -75,6 +75,6 @@ Use `section-divider-logo` to override the logo on dividers, which inherit `sect
 Set either override to `none` to hide the logo there.
 Logos scale down to fit within `1.7em` in height and one third of the slide width.
 
-Section dividers use `primary` for the fill and `on-primary` for text by default.
-Use `section-divider-fill` to set the fill and `section-divider-foreground` to set the text color.
-For example, pass `section-divider-fill: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.
+Section dividers use `primary` for the background and `on-primary` for text by default.
+Use `section-divider-background` to set the fill and `section-divider-foreground` to set the text color.
+For example, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)` for a gradient fill.

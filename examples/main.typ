@@ -40,7 +40,7 @@ Both settings can be switched independently.
 
 - Set the palette with `config-colors`.
 - Supply logos for light and dark backgrounds.
-- Set the section divider fill with `section-divider-fill`.
+- Set the section divider background with `section-divider-background`.
 
 == Emphasize a Takeaway
 

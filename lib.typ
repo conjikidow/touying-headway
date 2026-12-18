@@ -346,10 +346,10 @@
   self = utils.merge-dicts(
     self,
     config-page(
-      fill: if self.store.section-divider-fill == auto {
+      fill: if self.store.section-divider-background == auto {
         self.colors.primary
       } else {
-        self.store.section-divider-fill
+        self.store.section-divider-background
       },
       header: self => _titleless-header(
         self.store.section-divider-logo,
@@ -373,7 +373,7 @@
   logo: none,
   section-header-logo: auto,
   section-divider-logo: auto,
-  section-divider-fill: auto,
+  section-divider-background: auto,
   section-divider-foreground: auto,
   footer-columns: (18%, 1fr, 18%),
   footer-left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
@@ -471,7 +471,7 @@
       logo: logo,
       section-header-logo: section-header-logo,
       section-divider-logo: section-divider-logo,
-      section-divider-fill: section-divider-fill,
+      section-divider-background: section-divider-background,
       section-divider-foreground: section-divider-foreground,
     ),
     ..args,
