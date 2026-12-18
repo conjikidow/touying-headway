@@ -363,17 +363,17 @@
 
 
 #let headway-theme(
-  aspect-ratio: "16-9",
-  language: "en",
-  font: none,
-  font-size: 24pt,
-  progress-bar: true,
-  section-header: true,
-  section-divider: true,
   logo: (:),
   section-divider-background: auto,
   section-divider-foreground: auto,
   footer: (:),
+  font: none,
+  aspect-ratio: "16-9",
+  language: "en",
+  font-size: 24pt,
+  progress-bar: true,
+  section-header: true,
+  section-divider: true,
   ..args,
   body,
 ) = {
@@ -463,13 +463,13 @@
       block-body-foreground: black,
     ),
     config-store(
-      progress-bar: progress-bar,
-      section-header: section-header,
-      section-divider: section-divider,
-      footer: default-footer + footer,
       logo: logo,
       section-divider-background: section-divider-background,
       section-divider-foreground: section-divider-foreground,
+      footer: default-footer + footer,
+      progress-bar: progress-bar,
+      section-header: section-header,
+      section-divider: section-divider,
     ),
     ..args,
   )
