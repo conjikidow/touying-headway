@@ -103,11 +103,11 @@
   )
   show: block.with(width: 100%, height: auto, fill: fill)
   grid(
-    columns: self.store.footer-columns,
+    columns: self.store.footer.columns,
     rows: (1.5em, auto),
-    cell(alignment: left, utils.call-or-display(self, self.store.footer-left)),
-    cell(utils.call-or-display(self, self.store.footer-center)),
-    cell(alignment: right, utils.call-or-display(self, self.store.footer-right)),
+    cell(alignment: left, utils.call-or-display(self, self.store.footer.left)),
+    cell(utils.call-or-display(self, self.store.footer.center)),
+    cell(alignment: right, utils.call-or-display(self, self.store.footer.right)),
   )
 }
 
@@ -140,7 +140,7 @@
               ),
             ),
             _header-logo-slot(
-              self.store.section-header-logo,
+              self.store.logo.section-header,
               self.colors.on-primary,
             ),
           ),
@@ -187,7 +187,7 @@
                 ),
               ),
             ),
-            _header-logo-slot(self.store.logo, self.colors.foreground),
+            _header-logo-slot(self.store.logo.main, self.colors.foreground),
           ),
         ),
         if self.store.progress-bar {
@@ -308,7 +308,7 @@
     config-page(
       fill: self.colors.background,
       header: self => _titleless-header(
-        self.store.logo,
+        self.store.logo.main,
         self.colors.foreground,
       ),
     ),
@@ -352,7 +352,7 @@
         self.store.section-divider-background
       },
       header: self => _titleless-header(
-        self.store.section-divider-logo,
+        self.store.logo.section-divider,
         foreground,
       ),
       footer: self => _footer(self, none, foreground),
@@ -370,30 +370,32 @@
   progress-bar: true,
   section-header: true,
   section-divider: true,
-  logo: none,
-  section-header-logo: auto,
-  section-divider-logo: auto,
+  logo: (:),
   section-divider-background: auto,
   section-divider-foreground: auto,
-  footer-columns: (18%, 1fr, 18%),
-  footer-left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
-    self.info.date
-  } else {
-    self.info.short-date
-  },
-  footer-center: self => if self.info.short-title == auto {
-    self.info.title
-  } else {
-    self.info.short-title
-  },
-  footer-right: self => {
-    context utils.slide-counter.display() + " / " + utils.last-slide-number
-  },
+  footer: (:),
   ..args,
   body,
 ) = {
-  if section-header-logo == auto { section-header-logo = logo }
-  if section-divider-logo == auto { section-divider-logo = section-header-logo }
+  let logo = (main: none, section-header: auto, section-divider: auto) + logo
+  if logo.section-header == auto { logo.section-header = logo.main }
+  if logo.section-divider == auto { logo.section-divider = logo.section-header }
+  let default-footer = (
+    columns: (18%, 1fr, 18%),
+    left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
+      self.info.date
+    } else {
+      self.info.short-date
+    },
+    center: self => if self.info.short-title == auto {
+      self.info.title
+    } else {
+      self.info.short-title
+    },
+    right: self => {
+      context utils.slide-counter.display() + " / " + utils.last-slide-number
+    },
+  )
   show: touying-slides.with(
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),
@@ -464,13 +466,8 @@
       progress-bar: progress-bar,
       section-header: section-header,
       section-divider: section-divider,
-      footer-columns: footer-columns,
-      footer-left: footer-left,
-      footer-center: footer-center,
-      footer-right: footer-right,
+      footer: default-footer + footer,
       logo: logo,
-      section-header-logo: section-header-logo,
-      section-divider-logo: section-divider-logo,
       section-divider-background: section-divider-background,
       section-divider-foreground: section-divider-foreground,
     ),

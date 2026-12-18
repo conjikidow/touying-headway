@@ -39,7 +39,7 @@ Both settings can be switched independently.
 == Make the Theme Your Own
 
 - Set the palette with `config-colors`.
-- Supply logos for light and dark backgrounds.
+- Set a main logo and optional overrides with `logo`.
 - Set the section divider background with `section-divider-background`.
 
 == Emphasize a Takeaway

@@ -49,7 +49,8 @@ For longer presentations, section names and dividers help the audience follow th
 
 The footer shows the slide number and can also display the presentation title and date.
 Set `short-title` or `short-date` in `config-info` to use shorter versions in the footer.
-Use `footer-left`, `footer-center`, and `footer-right` to customize the contents of the footer.
+Use `columns`, `left`, `center`, and `right` in the `footer` dictionary to customize the footer.
+For example, `footer: (center: none)` hides the center content.
 
 Use `aspect-ratio` to choose the slide proportions, and `font` and `font-size` to set the typeface and base size.
 
@@ -69,9 +70,9 @@ Block titles use white by default when the block uses a color other than `primar
 Use `content-block(title-color: ...)` to override the title color.
 Use `#set text(fill: ...)` inside a block to override its body text color.
 
-Pass Typst content such as `image("logo.svg")` to `logo` to show it on the cover, slide headers, and section dividers.
-Use `section-header-logo` to override the logo in the section name band.
-Use `section-divider-logo` to override the logo on dividers, which inherit `section-header-logo` by default.
+Use `logo: (main: image("logo.svg"))` to show a logo on the cover, slide headers, and section dividers.
+The `section-header` key in `logo` defaults to `main` and controls the logo in the section name band.
+The `section-divider` key in `logo` defaults to `section-header` and controls the logo on dividers.
 Set either override to `none` to hide the logo there.
 Logos scale down to fit within `1.7em` in height and one third of the slide width.
 
