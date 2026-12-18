@@ -63,9 +63,11 @@ Use `config-colors` to change the palette.
 - `background` sets the background color for the cover and regular slides.
 - `foreground` sets the main text color.
 - `on-primary` sets the text color on the section band and footer and in `content-block` titles that use `primary`.
+- `block-body-foreground` sets the body text color inside `content-block` and defaults to black.
 
 Block titles use white by default when the block uses a color other than `primary`.
 Use `content-block(title-color: ...)` to override the title color.
+Use `#set text(fill: ...)` inside a block to override its body text color.
 
 Pass Typst content such as `image("logo.svg")` to `logo` to show it on the cover, slide headers, and section dividers.
 Use `section-header-logo` to override the logo in the section name band.

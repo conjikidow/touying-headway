@@ -3,6 +3,10 @@
 
 #let _cblock(self: none, title: none, color: auto, title-color: auto, it) = {
   let color = if color == auto { self.colors.primary } else { color }
+  let body = {
+    set text(fill: self.colors.block-body-foreground)
+    it
+  }
   if title != none {
     let title-color = if title-color != auto {
       title-color
@@ -33,7 +37,7 @@
         width: 100%,
         radius: (bottom: 6pt),
         inset: (top: 0.4em, bottom: 0.5em, left: 0.5em, right: 0.5em),
-        it,
+        body,
       ),
     )
   } else {
@@ -45,7 +49,7 @@
         width: 100%,
         radius: 6pt,
         inset: (top: 0.5em, bottom: 0.5em, left: 0.5em, right: 0.5em),
-        it,
+        body,
       ),
     )
   }
@@ -454,6 +458,7 @@
       background: white,
       foreground: rgb("#18232e"),
       on-primary: white,
+      block-body-foreground: black,
     ),
     config-store(
       progress-bar: progress-bar,
