@@ -116,7 +116,7 @@ Pass these fields to `config-colors(...)`.
 - `accent`: [Paint] Alert text (default: `rgb("#a33732")`).
 - `background`: [Paint or `none`] Background for the title slide and regular slides (default: `white`).
 - `foreground`: [Paint] Main text (default: `rgb("#18232e")`).
-- `on-primary`: [Paint] Text on the section title band, footer, and primary-colored block titles (default: `white`).
+- `on-primary`: [Paint] Text fill on a `primary` background (default: `white`).
 - `block-body-foreground`: [Paint] Block body text (default: `black`).
 
 ### Presentation information
