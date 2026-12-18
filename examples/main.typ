@@ -1,7 +1,7 @@
 #import "../lib.typ": *
 
 #show: headway-theme.with(
-  section-header: true,
+  section-title-band: true,
   section-divider: true,
   config-info(
     title: [Introducing Touying Headway],
@@ -28,8 +28,8 @@ The footer sits at the bottom.
 #table(
   columns: (auto, 1fr),
   table.header([Setting], [Effect]),
-  [`section-header`], [Show the section name in the header.],
-  [`section-divider`], [Insert a divider at the start of each section.],
+  [`section-title-band`], [Show the section title band above the slide title.],
+  [`section-divider`], [Insert a section divider slide at the start of each section.],
 )
 
 Both settings can be switched independently.
@@ -40,7 +40,7 @@ Both settings can be switched independently.
 
 - Set the palette with `config-colors`.
 - Set a main logo and optional overrides with `logo`.
-- Set the section divider background with `section-divider-background`.
+- Set the background of section divider slides with `section-divider-background`.
 
 == Emphasize a Takeaway
 

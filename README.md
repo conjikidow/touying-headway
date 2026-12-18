@@ -46,7 +46,7 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 #show: headway-theme.with(
   logo: (
     main: image("institution-logo.svg"),
-    section-header: image("institution-logo-white.svg"),
+    section-title-band: image("institution-logo-white.svg"),
   ),
   section-divider-background: gradient.linear(navy, teal, angle: 45deg),
   section-divider-foreground: white,
@@ -74,11 +74,14 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 ### Theme options
 
 - `logo`: [Dictionary] Logos by placement (defaults listed below).
-  - `main`: [Content or `none`] Logo on the cover and in regular slide headers (default: `none`).
-  - `section-header`: [Content, `none`, or `auto`] Section band logo (default: `auto`, which inherits `main`).
-  - `section-divider`: [Content, `none`, or `auto`] Divider logo (default: `auto`, which inherits `section-header`).
-- `section-divider-background`: [Paint, `none`, or `auto`] Divider fill (default: `auto`, which uses `primary`).
-- `section-divider-foreground`: [Paint or `auto`] Divider text fill (default: `auto`, which uses `on-primary`).
+  - `main`: [Content or `none`] Logo on the title slide and regular slides without the band (default: `none`).
+  - `section-title-band`: [Content, `none`, or `auto`] Section title band logo (default: `auto`, which inherits `main`).
+  - `section-divider`: [Content, `none`, or `auto`] Section divider slide logo
+    (default: `auto`, which inherits `section-title-band`).
+- `section-divider-background`: [Paint, `none`, or `auto`] Section divider slide fill
+  (default: `auto`, which uses `primary`).
+- `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
+  (default: `auto`, which uses `on-primary`).
 - `footer`: [Dictionary] Footer layout and content (defaults listed below).
   - `columns`: [Array of widths] Widths of the left, center, and right columns (default: `(18%, 1fr, 18%)`).
   - `left`: [Content, function, or `none`] Left column content (default: `short-date` if set, otherwise `date`).
@@ -89,31 +92,31 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 - `language`: [String] Typst text language (default: `"en"`).
 - `font-size`: [Length] Base text size (default: `24pt`).
 - `progress-bar`: [Boolean] Show the progress line below the header (default: `true`).
-- `section-header`: [Boolean] Show the section name above the slide title (default: `true`).
-- `section-divider`: [Boolean] Insert a slide at the start of each section (default: `true`).
+- `section-title-band`: [Boolean] Show the section name in a band above the slide title (default: `true`).
+- `section-divider`: [Boolean] Insert a section divider slide at the start of each section (default: `true`).
 
 For example, `logo: (main: image("logo.svg"))` supplies a logo for all placements.
 Use `none` to hide a logo at a placement.
 Logos scale down to fit within `1.7em` in height and one third of the slide width.
 
-For a gradient divider background, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
+For a gradient on section divider slides, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
 
 Footer functions receive the Touying slide configuration as `self`.
 For example, `footer: (center: self => self.info.author)` displays the author in the center column.
 Use `footer: (center: none)` to hide the center content and keep the other defaults.
 
-For a compact header and a continuous deck, set both `section-header` and `section-divider` to `false`.
+For a compact header and a continuous deck, set both `section-title-band` and `section-divider` to `false`.
 
 ### Colors
 
 Pass these fields to `config-colors(...)`.
 
-- `primary`: [Color] Section band, footer, and filled progress line (default: `rgb("#263c50")`).
+- `primary`: [Color] Section title band, footer, and filled progress line (default: `rgb("#263c50")`).
 - `secondary`: [Color] Base color of the unfilled progress line (default: `rgb("#6d98b3")`).
 - `accent`: [Paint] Alert text (default: `rgb("#a33732")`).
-- `background`: [Paint or `none`] Cover and regular slide backgrounds (default: `white`).
+- `background`: [Paint or `none`] Background for the title slide and regular slides (default: `white`).
 - `foreground`: [Paint] Main text (default: `rgb("#18232e")`).
-- `on-primary`: [Paint] Section band and footer text, and block titles on `primary` (default: `white`).
+- `on-primary`: [Paint] Text on the section title band, footer, and primary-colored block titles (default: `white`).
 - `block-body-foreground`: [Paint] Block body text (default: `black`).
 
 ### Presentation information
@@ -121,10 +124,10 @@ Pass these fields to `config-colors(...)`.
 Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.io/docs/reference/configs/config-info).
 
 - `title`: [Content or `none`] Presentation title (default: `none`).
-- `subtitle`: [Content or `none`] Subtitle on the cover (default: `none`).
-- `author`: [Content or `none`] Author on the cover (default: `none`).
-- `institution`: [Content or `none`] Institution on the cover (default: `none`).
-- `contact`: [Content or `none`] Contact information on the cover (default: `none`).
+- `subtitle`: [Content or `none`] Subtitle on the title slide (default: `none`).
+- `author`: [Content or `none`] Author on the title slide (default: `none`).
+- `institution`: [Content or `none`] Institution on the title slide (default: `none`).
+- `contact`: [Content or `none`] Contact information on the title slide (default: `none`).
 - `date`: [Datetime, content, or `none`] Presentation date (default: `none`).
 - `short-title`: [Content or `auto`] Title in the default footer (default: `auto`, which uses `title`).
 - `short-date`: [Content or `auto`] Date in the default footer (uses `date` when omitted or set to `auto`).

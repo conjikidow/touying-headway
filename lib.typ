@@ -120,7 +120,7 @@
 ) = touying-slide-wrapper(self => {
   let header(self) = {
     set align(top)
-    if self.store.section-header {
+    if self.store.section-title-band {
       grid(
         rows: (auto, auto, auto),
         row-gutter: 5mm,
@@ -140,7 +140,7 @@
               ),
             ),
             _header-logo-slot(
-              self.store.logo.section-header,
+              self.store.logo.section-title-band,
               self.colors.on-primary,
             ),
           ),
@@ -300,7 +300,7 @@
         }
       },
     )
-    if self.store.section-header { v(1.8em) }
+    if self.store.section-title-band { v(1.8em) }
   }
   self = utils.merge-dicts(
     self,
@@ -341,7 +341,7 @@
         )
       },
     )
-    if self.store.section-header { v(1.8em) }
+    if self.store.section-title-band { v(1.8em) }
   }
   self = utils.merge-dicts(
     self,
@@ -372,14 +372,14 @@
   language: "en",
   font-size: 24pt,
   progress-bar: true,
-  section-header: true,
+  section-title-band: true,
   section-divider: true,
   ..args,
   body,
 ) = {
-  let logo = (main: none, section-header: auto, section-divider: auto) + logo
-  if logo.section-header == auto { logo.section-header = logo.main }
-  if logo.section-divider == auto { logo.section-divider = logo.section-header }
+  let logo = (main: none, section-title-band: auto, section-divider: auto) + logo
+  if logo.section-title-band == auto { logo.section-title-band = logo.main }
+  if logo.section-divider == auto { logo.section-divider = logo.section-title-band }
   let default-footer = (
     columns: (18%, 1fr, 18%),
     left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
@@ -402,7 +402,7 @@
       header-ascent: 0em,
       footer-descent: 0em,
       margin: (
-        top: if section-header { 4.8em } else { 3em },
+        top: if section-title-band { 4.8em } else { 3em },
         bottom: 1.25em,
         x: 1em,
       ),
@@ -468,7 +468,7 @@
       section-divider-foreground: section-divider-foreground,
       footer: default-footer + footer,
       progress-bar: progress-bar,
-      section-header: section-header,
+      section-title-band: section-title-band,
       section-divider: section-divider,
     ),
     ..args,
