@@ -82,7 +82,11 @@
       align(horizon, utils.fit-to-height(
         height: 1.1em,
         width: if page.width == auto { auto } else { page.width / 3 },
-        prescale-width: measure(mark, width: page.width).width,
+        // Relative widths measure as 0pt without a container, so measure those against the page width instead.
+        prescale-width: {
+          let natural-width = measure(mark).width
+          if natural-width == 0pt { measure(mark, width: page.width).width } else { natural-width }
+        },
         grow: false,
         reflow: false,
         mark,
