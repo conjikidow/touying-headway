@@ -101,7 +101,7 @@ jobs:
         with:
           tytanic-version: '0.4.1'
 
-      - name: Test the logo placement and sizing
+      - name: Test the logo snapshots
         run: tt run --no-fail-fast --expression='regex:^logo/'
 
   check-test-results:
