@@ -1,4 +1,4 @@
-#import "@preview/touying:0.7.3": *
+#import "@preview/touying:0.8.1": *
 
 
 #let _cblock(self: none, title: none, color: auto, title-color: auto, it) = {
