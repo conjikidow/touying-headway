@@ -363,6 +363,16 @@
 })
 
 
+#let _assert-known-keys(name, given, known-keys) = {
+  for key in given.keys() {
+    assert(
+      key in known-keys,
+      message: "unknown " + name + " key: " + key + " (expected one of: " + known-keys.join(", ") + ")",
+    )
+  }
+}
+
+
 #let headway-theme(
   logo: (:),
   section-divider-background: auto,
@@ -378,7 +388,9 @@
   ..args,
   body,
 ) = {
-  let logo = (main: none, section-title-band: auto, section-divider: auto) + logo
+  let default-logo = (main: none, section-title-band: auto, section-divider: auto)
+  _assert-known-keys("logo", logo, default-logo.keys())
+  let logo = default-logo + logo
   if logo.section-title-band == auto { logo.section-title-band = logo.main }
   if logo.section-divider == auto { logo.section-divider = logo.section-title-band }
   let default-footer = (
@@ -397,6 +409,7 @@
       context utils.slide-counter.display() + " / " + utils.last-slide-number
     },
   )
+  _assert-known-keys("footer", footer, default-footer.keys())
   show: touying-slides.with(
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),
