@@ -5,6 +5,7 @@
   let color = if color == auto { self.colors.primary } else { color }
   let body = {
     set text(fill: self.colors.block-body-foreground)
+    show heading: set text(fill: self.colors.block-body-foreground)
     it
   }
   if title != none {
