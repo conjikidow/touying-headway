@@ -3,7 +3,7 @@
 
 #show: headway-theme.with(
   monochrome,
-  logo: (main: mark(600pt, 60pt, main-fill)),
+  logo: (main: mark(1000pt, 50pt, main-fill)),
   aspect-ratio: "4-3",
 )
 
