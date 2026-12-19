@@ -78,8 +78,9 @@
   if logo != none {
     context {
       let mark = text(fill: foreground, logo)
+      // Leave 0.3em above and below the logo within the 1.7em slot.
       align(horizon, utils.fit-to-height(
-        height: 1.7em,
+        height: 1.1em,
         width: if page.width == auto { auto } else { page.width / 3 },
         prescale-width: measure(mark, width: page.width).width,
         grow: false,

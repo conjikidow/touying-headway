@@ -97,7 +97,8 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 
 For example, `logo: (main: image("logo.svg"))` supplies a logo for all placements.
 Use `none` to hide a logo at a placement.
-Logos scale down to fit within `1.7em` in height and one third of the slide width.
+Logos scale down to fit within `1.1em` in height and one third of the slide width.
+To enlarge a text logo, set its size, such as `logo: (main: text(size: 1.5em)[*Research Lab*])`.
 
 For a gradient on section divider slides, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
 
