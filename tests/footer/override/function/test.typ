@@ -4,6 +4,7 @@
 #import "../../common.typ": *
 
 #show: headway-theme.with(
+  monochrome,
   info,
   footer: (left: self => self.info.title, center: self => self.info.author),
 )
