@@ -130,8 +130,11 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 - `institution`: [Content or `none`] Institution on the title slide (default: `none`).
 - `contact`: [Content or `none`] Contact information on the title slide (default: `none`).
 - `date`: [Datetime, content, or `none`] Presentation date (default: `none`).
+  The title slide formats a datetime as `[month repr:long] [day], [year]`;
+  override this with `config-common(datetime-format: ...)`.
 - `short-title`: [Content or `auto`] Title in the default footer (default: `auto`, which uses `title`).
-- `short-date`: [Content or `auto`] Date in the default footer (uses `date` when omitted or set to `auto`).
+- `short-date`: [Content or `auto`] Date in the default footer (uses `date` when omitted or set to `auto`,
+  formatted as `[year]-[month]-[day]` if it is a datetime).
 
 ## Slide content
 
