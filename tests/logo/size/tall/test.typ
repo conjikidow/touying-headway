@@ -1,3 +1,5 @@
+// Expected: the logo scaled down to the height limit, as a narrow logo.
+
 #import "../../../../lib.typ": *
 #import "../../common.typ": *
 

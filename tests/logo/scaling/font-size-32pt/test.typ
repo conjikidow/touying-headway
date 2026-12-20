@@ -1,3 +1,5 @@
+// Expected: the logo larger than at the default font size, as the height limit follows the font size.
+
 #import "../../../../lib.typ": *
 #import "../../common.typ": *
 

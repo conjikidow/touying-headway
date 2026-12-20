@@ -1,3 +1,5 @@
+// Expected: the logo with a relative width visible and within one third of the slide width.
+
 #import "../../../../lib.typ": *
 #import "../../common.typ": *
 

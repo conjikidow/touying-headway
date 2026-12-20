@@ -1,3 +1,5 @@
+// Expected: the wide logo scaled down to one third of the narrower 4:3 slide width.
+
 #import "../../../../lib.typ": *
 #import "../../common.typ": *
 

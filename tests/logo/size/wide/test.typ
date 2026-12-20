@@ -1,3 +1,5 @@
+// Expected: the logo scaled down to one third of the slide width, leaving more space above and below than the height limit does.
+
 #import "../../../../lib.typ": *
 #import "../../common.typ": *
 
