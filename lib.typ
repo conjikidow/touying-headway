@@ -401,7 +401,7 @@
   let default-footer = (
     columns: (18%, 1fr, 18%),
     left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
-      self.info.date
+      utils.display-info-date(self)
     } else {
       self.info.short-date
     },
