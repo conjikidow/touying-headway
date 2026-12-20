@@ -4,6 +4,7 @@
 #import "../common.typ": *
 
 #show: headway-theme.with(
+  monochrome,
   info,
   aspect-ratio: "4-3",
   section-title-band: true,

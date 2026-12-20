@@ -1,14 +1,4 @@
-#import "../../lib.typ": config-colors
-
-// A monochrome palette keeps the logos as the only colored elements on each slide.
-#let monochrome = config-colors(
-  primary: luma(64),
-  secondary: luma(160),
-  accent: black,
-  background: white,
-  foreground: black,
-  on-primary: white,
-)
+#import "../palette.typ": monochrome
 
 // Solid rectangles stand in for logos, so the placement and the scaled size of each logo can be measured.
 #let mark(width, height, fill) = rect(width: width, height: height, fill: fill, stroke: none)

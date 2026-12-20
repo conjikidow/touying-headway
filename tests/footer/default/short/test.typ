@@ -4,6 +4,7 @@
 #import "../../common.typ": *
 
 #show: headway-theme.with(
+  monochrome,
   info,
   config-info(short-title: [Short Title], short-date: [Short Date]),
 )

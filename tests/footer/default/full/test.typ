@@ -3,6 +3,6 @@
 #import "../../../../lib.typ": *
 #import "../../common.typ": *
 
-#show: headway-theme.with(info)
+#show: headway-theme.with(monochrome, info)
 
 #include "../../deck.typ"
