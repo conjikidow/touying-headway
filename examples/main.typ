@@ -9,7 +9,6 @@
     author: [Sample Author],
     institution: [Sample Institution],
     date: datetime(year: 2026, month: 12, day: 15),
-    short-date: [Dec. 15, 2026],
   ),
 )
 

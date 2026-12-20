@@ -401,7 +401,7 @@
   let default-footer = (
     columns: (18%, 1fr, 18%),
     left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
-      utils.display-info-date(self)
+      if type(self.info.date) == datetime { self.info.date.display("[year]-[month]-[day]") } else { self.info.date }
     } else {
       self.info.short-date
     },
@@ -431,6 +431,7 @@
       new-section-slide-fn: if section-divider { new-section-slide } else { none },
       receive-body-for-new-section-slide-fn: true,
       show-strong-with-alert: false,
+      datetime-format: "[month repr:long] [day], [year]",
     ),
     config-methods(
       init: (self: none, body) => {
