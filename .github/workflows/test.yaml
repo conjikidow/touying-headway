@@ -33,6 +33,7 @@ jobs:
       footer: ${{ steps.changed-files.outputs.footer_any_modified }}
       layout: ${{ steps.changed-files.outputs.layout_any_modified }}
       logo: ${{ steps.changed-files.outputs.logo_any_modified }}
+      notes: ${{ steps.changed-files.outputs.notes_any_modified }}
 
     steps:
       - name: Check out the repository
@@ -60,6 +61,8 @@ jobs:
               - 'tests/layout/**'
             logo:
               - 'tests/logo/**'
+            notes:
+              - 'tests/notes/**'
 
   test-typst-colors:
     name: Test Typst colors
@@ -161,6 +164,31 @@ jobs:
       - name: Test the logo snapshots
         run: tt run --no-fail-fast --expression='regex:^logo/'
 
+  test-typst-notes:
+    name: Test Typst notes
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.shared == 'true'
+      || needs.determine-changes.outputs.notes == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Tytanic
+        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
+        with:
+          tytanic-version: '0.4.1'
+
+      - name: Test the notes snapshot
+        run: tt run --no-fail-fast --expression='regex:^notes$'
+
   check-test-results:
     name: Check test results
     needs:
@@ -169,6 +197,7 @@ jobs:
       - test-typst-footer
       - test-typst-layout
       - test-typst-logo
+      - test-typst-notes
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
