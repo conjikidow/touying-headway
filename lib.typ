@@ -470,7 +470,7 @@
         body
       },
       alert: (self: none, content) => {
-        text(self.colors.accent, content)
+        text(fill: self.colors.accent, weight: "bold", content)
       },
     ),
     config-colors(
