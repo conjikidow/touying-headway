@@ -1,6 +1,6 @@
 # Touying Headway
 
-[![Typst Version](https://img.shields.io/badge/typst-0.12%20%7C%200.13%20%7C%200.14%20%7C%200.15-239DAD.svg?style=flat&logo=typst&logoColor=white)](https://typst.app/)
+[![Typst Version](https://img.shields.io/badge/typst-0.15-239DAD.svg?style=flat&logo=typst&logoColor=white)](https://typst.app/)
 [![styled with typstyle](https://img.shields.io/badge/styled_with-typstyle-024a51.svg?style=flat)](https://github.com/typstyle-rs/typstyle)
 [![prek](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/j178/prek/master/docs/assets/badge-v0.json)](https://github.com/j178/prek)
 
