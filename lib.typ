@@ -380,7 +380,7 @@
   header-fill: none,
   fill: self.colors.background,
   note-setting: note => {
-    set text(size: self.store.font-size)
+    set text(size: self.store.font-size, fill: self.colors.foreground)
     block(above: 0pt, pad(x: 1em, note))
   },
   ..args,
