@@ -164,4 +164,6 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 ### Alerts
 
 Use `#alert[Important point]` to highlight inline text.
-Alerts use the `accent` color from `config-colors(...)`.
+Alerts appear in bold in the `accent` color from `config-colors(...)`.
+To change their style, pass a function to `config-methods(alert: ...)`.
+For example, `config-methods(alert: (self: none, it) => text(fill: self.colors.accent, it))` shows alerts in color only.
