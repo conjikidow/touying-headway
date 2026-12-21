@@ -385,9 +385,6 @@ jobs:
     strategy:
       matrix:
         typst-version:
-          - '~0.12.0'
-          - '~0.13.0'
-          - '~0.14.2'
           - '~0.15.0'
     permissions:
       contents: read

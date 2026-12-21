@@ -1,7 +1,7 @@
 [package]
 name = "touying-headway"
 version = "0.1.0"
-compiler = "0.12.0"
+compiler = "0.15.0"
 entrypoint = "lib.typ"
 authors = ["Riki Nakamura <@conjikidow>"]
 description = "A clean, configurable slide theme for Touying."
