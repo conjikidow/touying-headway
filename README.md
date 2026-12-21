@@ -112,11 +112,11 @@ For a compact header and a continuous deck, set both `section-title-band` and `s
 
 Pass these fields to `config-colors(...)`.
 
-- `primary`: [Color] Section title band, footer, and filled progress line (default: `rgb("#263c50")`).
-- `secondary`: [Color] Base color of the unfilled progress line (default: `rgb("#6d98b3")`).
-- `accent`: [Paint] Alert text (default: `rgb("#a33732")`).
+- `primary`: [Color] Section title band, footer, and filled progress line (default: `rgb("#1f3b5c")`).
+- `secondary`: [Color] Base color of the unfilled progress line (default: `rgb("#8fb3d1")`).
+- `accent`: [Paint] Alert text (default: `rgb("#c8402a")`).
 - `background`: [Paint or `none`] Background for the title slide and regular slides (default: `white`).
-- `foreground`: [Paint] Main text (default: `rgb("#18232e")`).
+- `foreground`: [Paint] Main text (default: `rgb("#1c2430")`).
 - `on-primary`: [Paint] Text fill on a `primary` background (default: `white`).
 - `block-body-foreground`: [Paint] Block body text (default: `black`).
 
