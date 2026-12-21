@@ -186,8 +186,8 @@ jobs:
         with:
           tytanic-version: '0.4.1'
 
-      - name: Test the notes snapshot
-        run: tt run --no-fail-fast --expression='regex:^notes$'
+      - name: Test the notes snapshots
+        run: tt run --no-fail-fast --expression='regex:^notes/'
 
   check-test-results:
     name: Check test results
