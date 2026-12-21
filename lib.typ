@@ -66,12 +66,10 @@
   color: auto,
   title-color: auto,
   it,
-) = touying-fn-wrapper(_cblock.with(
-  title: title,
-  color: color,
-  title-color: title-color,
+) = touying-fn-wrapper-raw(
+  _cblock.with(title: title, color: color, title-color: title-color),
   it,
-))
+)
 
 #let _header-logo-slot(logo, foreground) = align(horizon + right, box(
   height: 1.7em,
@@ -266,6 +264,15 @@
     }
   }
   let body = {
+    if info.title != none {
+      place(hide(heading(
+        level: self.slide-level,
+        info.title,
+        bookmarked: false,
+        outlined: false,
+        numbering: none,
+      )))
+    }
     align(
       center + horizon,
       {
@@ -332,7 +339,7 @@
   } else {
     self.store.section-divider-foreground
   }
-  let slide-body = {
+  let setting(body) = {
     align(
       left + horizon,
       {
@@ -364,8 +371,22 @@
       footer: self => _footer(self, none, foreground),
     ),
   )
-  touying-slide(self: self, slide-body)
+  touying-slide(self: self, setting: setting, body)
 })
+
+
+#let _notes(self: none, ..args) = touying-notes(
+  self: self,
+  header: self => pad(x: 32pt, y: 16pt, text(fill: self.colors.on-primary, {
+    utils.display-current-heading(level: 1, depth: self.slide-level)
+    linebreak()
+    [ --- ]
+    utils.display-current-heading(level: 2, depth: self.slide-level)
+  })),
+  header-fill: self.colors.primary,
+  fill: self.colors.background,
+  ..args,
+)
 
 
 #let _assert-known-keys(name, given, known-keys) = {
@@ -428,6 +449,7 @@
     ),
     config-common(
       slide-fn: slide,
+      notes-fn: _notes,
       new-section-slide-fn: if section-divider { new-section-slide } else { none },
       receive-body-for-new-section-slide-fn: true,
       show-strong-with-alert: false,
