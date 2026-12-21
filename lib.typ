@@ -115,6 +115,44 @@
   )
 }
 
+#let _band-row(section, logo, fill, foreground) = block(
+  inset: (x: .5em),
+  fill: fill,
+  components.left-and-right(
+    align(horizon + left, text(fill: foreground, size: .8em, section)),
+    _header-logo-slot(logo, foreground),
+  ),
+)
+
+#let _title-row(self, title, logo, foreground, weight: "bold") = {
+  let title = align(horizon + left, text(fill: foreground, weight: weight, size: 1.2em, title))
+  if self.store.section-title-band {
+    block(inset: (x: 1em), title)
+  } else {
+    block(inset: (x: .5em), components.left-and-right(title, _header-logo-slot(logo, foreground)))
+  }
+}
+
+#let _header-grid(self, band, title, progress) = {
+  set align(top)
+  if self.store.section-title-band {
+    grid(
+      rows: (auto, auto, auto),
+      row-gutter: 5mm,
+      band,
+      title,
+      progress,
+    )
+  } else {
+    grid(
+      rows: (auto, auto),
+      row-gutter: 1mm,
+      title,
+      progress,
+    )
+  }
+}
+
 #let slide(
   config: (:),
   repeat: auto,
@@ -122,88 +160,28 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
-  let header(self) = {
-    set align(top)
-    if self.store.section-title-band {
-      grid(
-        rows: (auto, auto, auto),
-        row-gutter: 5mm,
-        block(
-          inset: (x: .5em),
-          fill: self.colors.primary,
-          components.left-and-right(
-            align(
-              horizon + left,
-              text(
-                fill: self.colors.on-primary,
-                size: .8em,
-                utils.call-or-display(
-                  self,
-                  utils.display-current-heading(level: 1),
-                ),
-              ),
-            ),
-            _header-logo-slot(
-              self.store.logo.section-title-band,
-              self.colors.on-primary,
-            ),
-          ),
-        ),
-        block(
-          inset: (x: 1em),
-          align(
-            horizon + left,
-            text(
-              fill: self.colors.foreground,
-              weight: "bold",
-              size: 1.2em,
-              utils.call-or-display(
-                self,
-                utils.display-current-heading(level: 2),
-              ),
-            ),
-          ),
-        ),
-        if self.store.progress-bar {
-          components.progress-bar(
-            height: 2pt,
-            self.colors.primary,
-            self.colors.secondary.lighten(50%),
-          )
-        },
+  let header(self) = _header-grid(
+    self,
+    _band-row(
+      utils.call-or-display(self, utils.display-current-heading(level: 1)),
+      self.store.logo.section-title-band,
+      self.colors.primary,
+      self.colors.on-primary,
+    ),
+    _title-row(
+      self,
+      utils.call-or-display(self, utils.display-current-heading(level: 2)),
+      self.store.logo.main,
+      self.colors.foreground,
+    ),
+    if self.store.progress-bar {
+      components.progress-bar(
+        height: 2pt,
+        self.colors.primary,
+        self.colors.secondary.lighten(50%),
       )
-    } else {
-      grid(
-        rows: (auto, auto),
-        row-gutter: 1mm,
-        block(
-          inset: (x: .5em),
-          components.left-and-right(
-            align(
-              horizon + left,
-              text(
-                fill: self.colors.foreground,
-                weight: "bold",
-                size: 1.2em,
-                utils.call-or-display(
-                  self,
-                  utils.display-current-heading(level: 2),
-                ),
-              ),
-            ),
-            _header-logo-slot(self.store.logo.main, self.colors.foreground),
-          ),
-        ),
-        if self.store.progress-bar {
-          components.progress-bar(
-            height: 2pt,
-            self.colors.primary,
-            self.colors.secondary.lighten(50%),
-          )
-        },
-      )
-    }
-  }
+    },
+  )
   let self = utils.merge-dicts(
     self,
     config-page(
@@ -377,14 +355,34 @@
 
 #let _notes(self: none, ..args) = touying-notes(
   self: self,
-  header: self => pad(x: 32pt, y: 16pt, text(fill: self.colors.on-primary, {
-    utils.display-current-heading(level: 1, depth: self.slide-level)
-    linebreak()
-    [ --- ]
-    utils.display-current-heading(level: 2, depth: self.slide-level)
-  })),
-  header-fill: self.colors.primary,
+  header: self => {
+    set text(size: self.store.font-size)
+    let section = utils.display-current-heading(level: 1, depth: self.slide-level)
+    let title = utils.display-current-heading(level: 2, depth: self.slide-level)
+    let strip = block(
+      width: 100%,
+      fill: self.colors.primary,
+      _header-grid(
+        self,
+        _band-row(section, none, none, self.colors.on-primary),
+        _title-row(
+          self,
+          if self.store.section-title-band { [--- #title] } else { [#section --- #title] },
+          none,
+          self.colors.on-primary,
+          weight: "regular",
+        ),
+        block(height: 2pt),
+      ),
+    )
+    block(height: self.page.margin.top, strip)
+  },
+  header-fill: none,
   fill: self.colors.background,
+  note-setting: note => {
+    set text(size: self.store.font-size)
+    block(above: 0pt, pad(x: 1em, note))
+  },
   ..args,
 )
 
@@ -505,6 +503,7 @@
       block-body-foreground: black,
     ),
     config-store(
+      font-size: font-size,
       logo: logo,
       section-divider-background: section-divider-background,
       section-divider-foreground: section-divider-foreground,
