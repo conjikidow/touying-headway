@@ -1,4 +1,4 @@
-// Expected: a palette with a distinct color for every role, with the red primary color on the section title band, the footer, the section divider slide, the filled progress line, the block, and the header of the speaker-note panel; the pale cyan on-primary color on the text over them; the green secondary color on the unfilled progress line; the blue accent color on the bold alerts; the purple foreground color on the text and the table rules; the pale yellow background color behind the slides and the notes; and the brown block body text.
+// Expected: a palette with a distinct color for every role, with the red primary color on the section title band, the footer, the section divider slide, the filled progress line, the blocks without a color of their own, and the header of the speaker-note panel; the pale cyan on-primary color on the text over them; the green secondary color on the unfilled progress line; the blue accent color on the bold alerts; the purple foreground color on the text and the table rules; the pale yellow background color behind the slides and the notes; and the brown block body text.
 
 #import "../../../lib.typ": *
 #import "../common.typ": *
