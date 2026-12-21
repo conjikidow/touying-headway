@@ -1,6 +1,8 @@
-#import "../../lib.typ": alert, content-block, title-slide
+#import "../../lib.typ": alert, content-block, speaker-note, title-slide
 
 #title-slide()
+
+#speaker-note[Title slide note.]
 
 = Section
 
@@ -12,6 +14,8 @@ Body text with #alert[an alert].
 
 #content-block[Untitled block body text.]
 
+#speaker-note[Note text with #alert[an alert].]
+
 == Slide B
 
 #table(
@@ -19,3 +23,5 @@ Body text with #alert[an alert].
   [Header], [Header],
   [Cell], [Cell],
 )
+
+#speaker-note[Slide note.]
