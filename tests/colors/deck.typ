@@ -8,6 +8,8 @@
 
 == Slide A
 
+=== Subheading
+
 Body text with #alert[an alert].
 
 #table(
@@ -24,7 +26,11 @@ Body text with #alert[an alert].
   columns: (1fr, 1fr),
   column-gutter: 1em,
   [
-    #content-block(title: [Block Title])[Block body text.]
+    #content-block(title: [Block Title])[
+      === Block Heading
+
+      Block body text.
+    ]
 
     #content-block[Untitled block body text.]
   ],
