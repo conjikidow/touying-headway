@@ -1,11 +1,22 @@
 #import "@preview/touying:0.8.1": *
 
 
+#let _block-body-fill(self, base) = {
+  let background = if type(self.colors.background) == color { self.colors.background } else { white }
+  let lightness(c) = oklch(c).components().first() / 100%
+  // Mix in just enough of the block color to set the body off from the background, by a larger step on darker backgrounds.
+  let step = 0.06 + (1 - lightness(background)) * 0.12
+  let distance = calc.abs(lightness(base) - lightness(background))
+  let ratio = if distance == 0 { 1 } else { calc.min(1, step / distance) }
+  color.mix((base, ratio * 100%), (background, (1 - ratio) * 100%), space: oklab)
+}
+
 #let _cblock(self: none, title: none, color: auto, title-color: auto, it) = {
   let color = if color == auto { self.colors.primary } else { color }
+  let body-fill = _block-body-fill(self, color)
   let body = {
-    set text(fill: self.colors.block-body-foreground)
-    show heading: set text(fill: self.colors.block-body-foreground)
+    set text(fill: self.colors.foreground)
+    show heading: set text(fill: self.colors.foreground)
     it
   }
   if title != none {
@@ -28,13 +39,13 @@
       ),
 
       rect(
-        fill: gradient.linear(color, color.lighten(90%), angle: 90deg),
+        fill: gradient.linear(color, body-fill, angle: 90deg),
         width: 100%,
         height: 4pt,
       ),
 
       block(
-        fill: color.lighten(90%),
+        fill: body-fill,
         width: 100%,
         radius: (bottom: 6pt),
         inset: (top: 0.4em, bottom: 0.5em, left: 0.5em, right: 0.5em),
@@ -46,7 +57,7 @@
       columns: 1,
       row-gutter: 0pt,
       block(
-        fill: color.lighten(90%),
+        fill: body-fill,
         width: 100%,
         radius: 6pt,
         inset: (top: 0.5em, bottom: 0.5em, left: 0.5em, right: 0.5em),
@@ -500,7 +511,6 @@
       background: white,
       foreground: rgb("#1c2430"),
       on-primary: white,
-      block-body-foreground: black,
     ),
     config-store(
       font-size: font-size,

@@ -118,7 +118,6 @@ Pass these fields to `config-colors(...)`.
 - `background`: [Paint or `none`] Background for the title slide and regular slides (default: `white`).
 - `foreground`: [Paint] Main text (default: `rgb("#1c2430")`).
 - `on-primary`: [Paint] Text fill on a `primary` background (default: `white`).
-- `block-body-foreground`: [Paint] Block body text (default: `black`).
 
 ### Presentation information
 
