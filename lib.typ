@@ -4,10 +4,10 @@
 #let _block-body-fill(self, base) = {
   let background = if type(self.colors.background) == color { self.colors.background } else { white }
   let lightness(c) = oklch(c).components().first() / 100%
-  // Mix in just enough of the block color to set the body off from the background, by a larger step on darker backgrounds.
+  // Step away from the background, more on darker ones, but at most halfway to the title.
   let step = 0.06 + (1 - lightness(background)) * 0.12
   let distance = calc.abs(lightness(base) - lightness(background))
-  let ratio = if distance == 0 { 1 } else { calc.min(1, step / distance) }
+  let ratio = if distance == 0 { 0.5 } else { calc.min(0.5, step / distance) }
   color.mix((base, ratio * 100%), (background, (1 - ratio) * 100%), space: oklab)
 }
 
