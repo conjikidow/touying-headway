@@ -277,7 +277,7 @@
     }
     align(
       center + horizon,
-      _shrink-to-fit({
+      touying-reduce(_shrink-to-fit, {
         block(
           inset: 2em,
           breakable: false,

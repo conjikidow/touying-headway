@@ -1,4 +1,4 @@
-// Expected: a title slide that scales down every field from config-info to fit on one page, with the four authors on one line and the date formatted as "January 02, 2026".
+// Expected: a title slide that scales down every field from config-info to fit on one page, with an alert in the title, the four authors on one line, and the date formatted as "January 02, 2026".
 
 #import "../../../lib.typ": *
 #import "../../palette.typ": monochrome
@@ -6,7 +6,7 @@
 #show: headway-theme.with(
   monochrome,
   config-info(
-    title: [Title],
+    title: [Title with #alert[an Alert]],
     subtitle: [Subtitle],
     author: ("Author A", "Author B", "Author C", "Author D"),
     institution: [Institution],
