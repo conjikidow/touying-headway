@@ -1,4 +1,4 @@
-// Expected: a title slide that scales down every field from config-info to fit on one page, with an alert in the title, the four authors on one line, and the date formatted as "January 02, 2026".
+// Expected: a title slide that scales down every field from config-info to fit on one page, with an alert in the title, the four authors on one line, and the date formatted as "January 2, 2026".
 
 #import "../../../lib.typ": *
 #import "../../palette.typ": monochrome

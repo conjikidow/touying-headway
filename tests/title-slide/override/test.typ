@@ -1,4 +1,4 @@
-// Expected: a title slide that shows the title and date passed to it instead of those from config-info, with the date formatted as "January 02, 2026", and the subtitle and author passed to it.
+// Expected: a title slide that shows the title and date passed to it instead of those from config-info, with the date formatted as "January 2, 2026", and the subtitle and author passed to it.
 
 #import "../../../lib.typ": *
 #import "../../palette.typ": monochrome
