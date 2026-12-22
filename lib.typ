@@ -104,6 +104,22 @@
   },
 ))
 
+#let footer-date(self) = if not ("short-date" in self.info) or self.info.short-date == auto {
+  if type(self.info.date) == datetime { self.info.date.display("[year]-[month]-[day]") } else { self.info.date }
+} else {
+  self.info.short-date
+}
+
+#let footer-title(self) = if self.info.short-title == auto {
+  self.info.title
+} else {
+  self.info.short-title
+}
+
+#let footer-slide-number(self) = {
+  context utils.slide-counter.display() + " / " + utils.last-slide-number
+}
+
 #let _footer(self, fill, foreground) = context {
   let footer-direction = text.dir
   set align(center + bottom)
@@ -410,19 +426,9 @@
   if logo.section-divider == auto { logo.section-divider = logo.section-title-band }
   let default-footer = (
     columns: (18%, 1fr, 18%),
-    left: self => if not ("short-date" in self.info) or self.info.short-date == auto {
-      if type(self.info.date) == datetime { self.info.date.display("[year]-[month]-[day]") } else { self.info.date }
-    } else {
-      self.info.short-date
-    },
-    center: self => if self.info.short-title == auto {
-      self.info.title
-    } else {
-      self.info.short-title
-    },
-    right: self => {
-      context utils.slide-counter.display() + " / " + utils.last-slide-number
-    },
+    left: footer-date,
+    center: footer-title,
+    right: footer-slide-number,
   )
   _assert-known-keys("footer", footer, default-footer.keys())
   show: touying-slides.with(
