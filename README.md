@@ -82,11 +82,7 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
   (default: `auto`, which uses `primary`).
 - `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
   (default: `auto`, which uses `on-primary`).
-- `footer`: [Dictionary] Footer layout and content (defaults listed below).
-  - `columns`: [Array of widths] Widths of the left, center, and right columns (default: `(18%, 1fr, 18%)`).
-  - `left`: [Content, function, or `none`] Left column content (default: `short-date` if set, otherwise `date`).
-  - `center`: [Content, function, or `none`] Center column content (default: `short-title` if set, otherwise `title`).
-  - `right`: [Content, function, or `none`] Right column content (default: current / total slide count).
+- `footer`: [Dictionary] Footer layout and content (see [Footer](#footer)).
 - `font`: [String, array, or `none`] Font families (default: `none`, which keeps the current font).
 - `aspect-ratio`: [String] Slide proportions in `"W-H"` format (default: `"16-9"`).
 - `language`: [String] Typst text language (default: `"en"`).
@@ -102,11 +98,28 @@ To enlarge a text logo, set its size, such as `logo: (main: text(size: 1.5em)[*R
 
 For a gradient on section divider slides, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
 
-Footer functions receive the Touying slide configuration as `self`.
+For a compact header and a continuous deck, set both `section-title-band` and `section-divider` to `false`.
+
+#### Footer
+
+- `columns`: [Array of widths] Widths of the left, center, and right columns (default: `(18%, 1fr, 18%)`).
+- `left`: [Content, function, or `none`] Left column content (default: `footer-date`).
+- `center`: [Content, function, or `none`] Center column content (default: `footer-title`).
+- `right`: [Content, function, or `none`] Right column content (default: `footer-slide-number`).
+
+Each column takes content, a function, or `none`.
+Functions receive the Touying slide configuration as `self`.
 For example, `footer: (center: self => self.info.author)` displays the author in the center column.
 Use `footer: (center: none)` to hide the center content and keep the other defaults.
 
-For a compact header and a continuous deck, set both `section-title-band` and `section-divider` to `false`.
+Headway provides these preset functions for the columns:
+
+- `footer-date`: `short-date` if set, otherwise `date`.
+- `footer-title`: `short-title` if set, otherwise `title`.
+- `footer-slide-number`: Current and total slide numbers, such as `3 / 10`.
+
+By default, the footer shows the date on the left, the title in the center, and the slide numbers on the right.
+Use the presets in any column, such as `footer: (left: footer-title, center: none)`.
 
 ### Colors
 
