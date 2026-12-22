@@ -32,7 +32,7 @@ Body text with #alert[an alert].
       Block body text.
     ]
 
-    #content-block[Untitled block body text.]
+    #content-block[Untitled block with #alert[an alert].]
   ],
   [
     #content-block(title: [Green Block], color: rgb("#2a7f62"))[Block body text.]
