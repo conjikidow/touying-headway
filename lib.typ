@@ -384,7 +384,20 @@
   header: self => {
     set text(size: self.store.font-size)
     let section = utils.display-current-heading(level: 1, depth: self.slide-level)
-    let title = utils.display-current-heading(level: 2, depth: self.slide-level)
+    let title = text(weight: "bold", utils.display-current-heading(level: 2, depth: self.slide-level))
+    let title-line = if self.store.section-title-band {
+      // Keeps the height of the row without a slide title.
+      context if utils.current-heading(level: 2, depth: self.slide-level) == none { hide[X] } else { title }
+    } else {
+      context {
+        section
+        if (
+          utils.current-heading(level: 1, depth: self.slide-level) != none
+            and utils.current-heading(level: 2, depth: self.slide-level) != none
+        ) [ --- ]
+        title
+      }
+    }
     let strip = block(
       width: 100%,
       fill: self.colors.primary,
@@ -393,7 +406,7 @@
         _band-row(section, none, none, self.colors.on-primary),
         _title-row(
           self,
-          if self.store.section-title-band { [--- #title] } else { [#section --- #title] },
+          title-line,
           none,
           self.colors.on-primary,
           weight: "regular",
