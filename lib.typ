@@ -259,8 +259,15 @@
 }
 
 #let _shrink-to-fit(body) = layout(size => {
-  let height = measure(body, width: size.width).height
-  if height <= size.height { body } else { scale(size.height / height * 100%, reflow: true, body) }
+  let natural = measure(body, width: size.width).height
+  if natural <= size.height or size.height <= 0pt { return body }
+  let fits(ratio) = measure(block(width: size.width / ratio, body)).height * ratio <= size.height
+  let (low, high) = (size.height / natural, 1.0)
+  for _ in range(8) {
+    let mid = (low + high) / 2
+    if fits(mid) { low = mid } else { high = mid }
+  }
+  scale(low * 100%, reflow: true, block(width: size.width / low, body))
 })
 
 #let title-slide(..args) = touying-slide-wrapper(self => {
