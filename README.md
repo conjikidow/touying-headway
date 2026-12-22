@@ -125,7 +125,8 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 
 - `title`: [Content or `none`] Presentation title (default: `none`).
 - `subtitle`: [Content or `none`] Subtitle on the title slide (default: `none`).
-- `author`: [Content or `none`] Author on the title slide (default: `none`).
+- `author`: [Content, array of strings, or `none`] Authors on the title slide (default: `none`).
+  To format several authors, such as with affiliation marks, pass them all as one content.
 - `institution`: [Content or `none`] Institution on the title slide (default: `none`).
 - `contact`: [Content or `none`] Contact information on the title slide (default: `none`).
 - `date`: [Datetime, content, or `none`] Presentation date (default: `none`).
