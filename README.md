@@ -53,7 +53,7 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
   footer: (
     columns: (24%, 1fr, 18%),
     left: [Quarterly review],
-    center: self => self.info.author,
+    center: footer-author,
   ),
   aspect-ratio: "4-3",
   font-size: 22pt,
@@ -109,17 +109,18 @@ For a compact header and a continuous deck, set both `section-title-band` and `s
 
 Each column takes content, a function, or `none`.
 Functions receive the Touying slide configuration as `self`.
-For example, `footer: (center: self => self.info.author)` displays the author in the center column.
+For example, `footer: (center: self => self.info.institution)` displays the institution in the center column.
 Use `footer: (center: none)` to hide the center content and keep the other defaults.
 
 Headway provides these preset functions for the columns:
 
 - `footer-date`: `short-date` if set, otherwise `date`.
 - `footer-title`: `short-title` if set, otherwise `title`.
+- `footer-author`: `short-author` if set, otherwise the first author of `author`, followed by "et al." if there are several.
 - `footer-slide-number`: Current and total slide numbers, such as `3 / 10`.
 
 By default, the footer shows the date on the left, the title in the center, and the slide numbers on the right.
-Use the presets in any column, such as `footer: (left: footer-title, center: none)`.
+Use the presets in any column, such as `footer: (columns: (1fr, 32%, 18%), left: footer-title, center: footer-author)`.
 
 ### Colors
 
@@ -148,6 +149,7 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 - `short-title`: [Content or `auto`] Title in the default footer (default: `auto`, which uses `title`).
 - `short-date`: [Content or `auto`] Date in the default footer (uses `date` when omitted or set to `auto`,
   formatted as `[year]-[month]-[day]` if it is a datetime).
+- `short-author`: [Content or `auto`] Author in `footer-author` (default: `auto`, which uses `author`).
 
 ## Slide content
 
