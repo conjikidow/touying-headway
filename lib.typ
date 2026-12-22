@@ -235,10 +235,7 @@
   )
 }
 
-#let title-slide(
-  extra: none,
-  ..args,
-) = touying-slide-wrapper(self => {
+#let title-slide(..args) = touying-slide-wrapper(self => {
   let info = self.info + args.named()
   info.authors = {
     let authors = if "authors" in info {
@@ -298,7 +295,7 @@
         v(1em)
         if info.date != none {
           parbreak()
-          text(size: .8em, utils.display-info-date(self))
+          text(size: .8em, utils.display-info-date(self + (info: info)))
         }
       },
     )
