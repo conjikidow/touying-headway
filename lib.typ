@@ -467,7 +467,7 @@
       new-section-slide-fn: if section-divider { new-section-slide } else { none },
       receive-body-for-new-section-slide-fn: true,
       show-strong-with-alert: false,
-      datetime-format: "[month repr:long] [day], [year]",
+      datetime-format: "[month repr:long] [day padding:none], [year]",
     ),
     config-methods(
       init: (self: none, body) => {
