@@ -237,18 +237,6 @@
 
 #let title-slide(..args) = touying-slide-wrapper(self => {
   let info = self.info + args.named()
-  info.authors = {
-    let authors = if "authors" in info {
-      info.authors
-    } else {
-      info.author
-    }
-    if type(authors) == array {
-      authors
-    } else {
-      (authors,)
-    }
-  }
   let body = {
     if info.title != none {
       place(hide(heading(
@@ -274,15 +262,10 @@
           },
         )
         set text(size: .8em)
-        grid(
-          columns: (1fr,) * calc.min(info.authors.len(), 3),
-          column-gutter: 1em,
-          row-gutter: 1em,
-          ..info.authors.map(author => text(
-            fill: self.colors.foreground,
-            author,
-          ))
-        )
+        if info.author != none {
+          let authors = if type(info.author) == array { info.author } else { (info.author,) }
+          text(fill: self.colors.foreground, authors.map(box).join([, ]))
+        }
         v(1em)
         if info.institution != none {
           parbreak()
