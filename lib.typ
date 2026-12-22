@@ -116,6 +116,13 @@
   self.info.short-title
 }
 
+#let footer-author(self) = if not ("short-author" in self.info) or self.info.short-author == auto {
+  let author = self.info.author
+  if type(author) == array { author.first() + if author.len() > 1 { " et al." } } else { author }
+} else {
+  self.info.short-author
+}
+
 #let footer-slide-number(self) = {
   context utils.slide-counter.display() + " / " + utils.last-slide-number
 }
