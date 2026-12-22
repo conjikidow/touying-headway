@@ -137,6 +137,16 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 
 ## Slide content
 
+### Title slide
+
+`#title-slide()` shows the fields from `config-info(...)`.
+Pass any of those fields to `title-slide(...)` to override them on that slide only.
+The footer and the PDF metadata keep the values from `config-info(...)`.
+
+```typ
+#title-slide(subtitle: [Appendix])
+```
+
 ### Content blocks
 
 - `title`: [Content or `none`] Optional block heading (default: `none`).
