@@ -386,7 +386,8 @@
     let section = utils.display-current-heading(level: 1, depth: self.slide-level)
     let title = text(weight: "bold", utils.display-current-heading(level: 2, depth: self.slide-level))
     let title-line = if self.store.section-title-band {
-      title
+      // Keeps the height of the row without a slide title.
+      context if utils.current-heading(level: 2, depth: self.slide-level) == none { hide[X] } else { title }
     } else {
       context {
         section
