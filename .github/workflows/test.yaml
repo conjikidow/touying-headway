@@ -21,19 +21,14 @@ defaults:
 permissions: {}
 
 jobs:
-  determine-changes:
-    name: Determine changes
+  determine-suites:
+    name: Determine suites
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     outputs:
-      shared: ${{ steps.changed-files.outputs.shared_any_modified }}
-      colors: ${{ steps.changed-files.outputs.colors_any_modified }}
-      footer: ${{ steps.changed-files.outputs.footer_any_modified }}
-      layout: ${{ steps.changed-files.outputs.layout_any_modified }}
-      logo: ${{ steps.changed-files.outputs.logo_any_modified }}
-      notes: ${{ steps.changed-files.outputs.notes_any_modified }}
+      suites: ${{ steps.suites.outputs.suites }}
 
     steps:
       - name: Check out the repository
@@ -50,28 +45,51 @@ jobs:
           files_yaml: |
             shared:
               - 'lib.typ'
+              - 'tests/*'
               - 'typst.toml'
               - '.github/workflows/test.yaml'
-              - 'tests/palette.typ'
-            colors:
-              - 'tests/colors/**'
-            footer:
-              - 'tests/footer/**'
-            layout:
-              - 'tests/layout/**'
-            logo:
-              - 'tests/logo/**'
-            notes:
-              - 'tests/notes/**'
+            tests:
+              - 'tests/**'
 
-  test-typst-colors:
-    name: Test Typst colors
-    needs: determine-changes
-    if: >-
-      needs.determine-changes.outputs.shared == 'true'
-      || needs.determine-changes.outputs.colors == 'true'
+      - name: Determine the suites to test
+        id: suites
+        env:
+          SHARED_MODIFIED: ${{ steps.changed-files.outputs.shared_any_modified }}
+          MODIFIED_TEST_FILES: ${{ steps.changed-files.outputs.tests_all_modified_files }}
+        run: |
+          mapfile -t misplaced_tests < <(find tests -maxdepth 2 -name test.typ)
+          if [[ ${#misplaced_tests[@]} -gt 0 ]]; then
+            echo "::error::Place each test in tests/<suite>/<case>/: ${misplaced_tests[*]}"
+            exit 1
+          fi
+          mapfile -t all_suites < <(find tests -mindepth 3 -name test.typ | cut -d / -f 2 | sort -u)
+          if [[ ${#all_suites[@]} -eq 0 ]]; then
+            echo '::error::Found no test suites under tests/'
+            exit 1
+          fi
+          if [[ ${SHARED_MODIFIED} == 'true' ]]; then
+            suites=("${all_suites[@]}")
+          else
+            suites=()
+            for suite in "${all_suites[@]}"; do
+              if [[ " ${MODIFIED_TEST_FILES} " == *" tests/${suite}/"* ]]; then
+                suites+=("${suite}")
+              fi
+            done
+          fi
+          suites_json="$(jq --null-input --compact-output --args '$ARGS.positional' "${suites[@]}")"
+          echo "suites=${suites_json}" >> "${GITHUB_OUTPUT}"
+
+  test-typst:
+    name: Test Typst (${{ matrix.suite }})
+    needs: determine-suites
+    if: needs.determine-suites.outputs.suites != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.determine-suites.outputs.suites) }}
     permissions:
       contents: read
 
@@ -86,118 +104,16 @@ jobs:
         with:
           tytanic-version: '0.4.1'
 
-      - name: Test the color snapshots
-        run: tt run --no-fail-fast --expression='regex:^colors/'
-
-  test-typst-footer:
-    name: Test Typst footer
-    needs: determine-changes
-    if: >-
-      needs.determine-changes.outputs.shared == 'true'
-      || needs.determine-changes.outputs.footer == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Tytanic
-        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
-        with:
-          tytanic-version: '0.4.1'
-
-      - name: Test the footer snapshots
-        run: tt run --no-fail-fast --expression='regex:^footer/'
-
-  test-typst-layout:
-    name: Test Typst layout
-    needs: determine-changes
-    if: >-
-      needs.determine-changes.outputs.shared == 'true'
-      || needs.determine-changes.outputs.layout == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Tytanic
-        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
-        with:
-          tytanic-version: '0.4.1'
-
-      - name: Test the slide layout
-        run: tt run --no-fail-fast --expression='regex:^layout/'
-
-  test-typst-logo:
-    name: Test Typst logo
-    needs: determine-changes
-    if: >-
-      needs.determine-changes.outputs.shared == 'true'
-      || needs.determine-changes.outputs.logo == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Tytanic
-        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
-        with:
-          tytanic-version: '0.4.1'
-
-      - name: Test the logo snapshots
-        run: tt run --no-fail-fast --expression='regex:^logo/'
-
-  test-typst-notes:
-    name: Test Typst notes
-    needs: determine-changes
-    if: >-
-      needs.determine-changes.outputs.shared == 'true'
-      || needs.determine-changes.outputs.notes == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Tytanic
-        uses: typst-community/setup-tytanic@91194b909ce8657f9010b1052bd098bb43d6dbcb # v1.1.0
-        with:
-          tytanic-version: '0.4.1'
-
-      - name: Test the notes snapshots
-        run: tt run --no-fail-fast --expression='regex:^notes/'
+      - name: Test the snapshots
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: tt run --no-fail-fast --expression="regex:^${SUITE}/"
 
   check-test-results:
     name: Check test results
     needs:
-      - determine-changes
-      - test-typst-colors
-      - test-typst-footer
-      - test-typst-layout
-      - test-typst-logo
-      - test-typst-notes
+      - determine-suites
+      - test-typst
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
