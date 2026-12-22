@@ -258,6 +258,11 @@
   )
 }
 
+#let _shrink-to-fit(body) = layout(size => {
+  let height = measure(body, width: size.width).height
+  if height <= size.height { body } else { scale(size.height / height * 100%, reflow: true, body) }
+})
+
 #let title-slide(..args) = touying-slide-wrapper(self => {
   let info = self.info + args.named()
   let body = {
@@ -272,7 +277,7 @@
     }
     align(
       center + horizon,
-      {
+      _shrink-to-fit({
         block(
           inset: 2em,
           breakable: false,
@@ -303,7 +308,7 @@
           parbreak()
           text(size: .8em, utils.display-info-date(self + (info: info)))
         }
-      },
+      }),
     )
     if self.store.section-title-band { v(1.8em) }
   }
