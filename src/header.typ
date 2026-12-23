@@ -1,0 +1,170 @@
+#import "deps.typ": *
+#import "fit.typ": _fit-line
+
+#let _header-logo-slot(logo, foreground) = align(horizon + right, box(
+  height: 1.7em,
+  if logo != none {
+    context {
+      let mark = text(fill: foreground, logo)
+      // Leave 0.3em above and below the logo within the 1.7em slot.
+      align(horizon, utils.fit-to-height(
+        height: 1.1em,
+        width: if page.width == auto { auto } else { page.width / 3 },
+        // Relative widths measure as 0pt without a container, so measure those against the page width instead.
+        prescale-width: {
+          let natural-width = measure(mark).width
+          if natural-width == 0pt { measure(mark, width: page.width).width } else { natural-width }
+        },
+        grow: false,
+        reflow: false,
+        mark,
+      ))
+    }
+  },
+))
+
+// Shrinks in the heading style, so Touying first switches to a short heading.
+#let _fitted-heading(level, depth: 9999) = utils.display-current-heading(
+  level: level,
+  depth: depth,
+  style: it => {
+    // A short heading is a dictionary.
+    let location = if type(it) == dictionary { it.heading-location } else { it.location() }
+    _fit-line({
+      if it.numbering != none {
+        numbering(it.numbering, ..counter(heading).at(location)) + h(.3em)
+      }
+      it.body
+    })
+  },
+)
+
+#let _beside-logo(body, logo, foreground) = grid(
+  columns: (1fr, auto),
+  column-gutter: if logo == none { 0pt } else { 1em },
+  body, _header-logo-slot(logo, foreground),
+)
+
+#let _band-row(section, logo, fill, foreground) = block(
+  inset: (x: .5em),
+  fill: fill,
+  _beside-logo(align(horizon + start, text(fill: foreground, size: .8em, section)), logo, foreground),
+)
+
+#let _title-row(self, title, logo, foreground, weight: "bold") = {
+  let title = align(horizon + start, text(fill: foreground, weight: weight, size: 1.2em, title))
+  if self.store.section-title-band {
+    block(inset: (x: 1em), title)
+  } else {
+    block(inset: (x: .5em), _beside-logo(title, logo, foreground))
+  }
+}
+
+#let _header-grid(self, band, title, progress) = {
+  set align(top)
+  if self.store.section-title-band {
+    grid(
+      rows: (auto, auto, auto),
+      row-gutter: 5mm,
+      band,
+      title,
+      progress,
+    )
+  } else {
+    grid(
+      rows: (auto, auto),
+      row-gutter: 1mm,
+      title,
+      progress,
+    )
+  }
+}
+
+#let _slide-header(self) = _header-grid(
+  self,
+  _band-row(
+    utils.call-or-display(self, _fitted-heading(1)),
+    self.store.logo.section-title-band,
+    self.colors.primary,
+    self.colors.on-primary,
+  ),
+  _title-row(
+    self,
+    utils.call-or-display(self, _fitted-heading(2)),
+    self.store.logo.main,
+    self.colors.foreground,
+  ),
+  if self.store.progress-bar {
+    components.progress-bar(
+      height: 2pt,
+      self.colors.primary,
+      self.colors.secondary.lighten(50%),
+    )
+  },
+)
+
+#let _titleless-header(logo, foreground) = {
+  set align(top)
+  grid(
+    rows: (auto, auto),
+    row-gutter: 1mm,
+    block(
+      inset: (x: .5em),
+      components.left-and-right(
+        align(horizon + left, text(
+          fill: foreground,
+          weight: "bold",
+          size: 1.2em,
+          [],
+        )),
+        _header-logo-slot(logo, foreground),
+      ),
+    ),
+  )
+}
+
+#let _notes-header(self) = {
+  set text(size: self.store.font-size)
+  let title-line = if self.store.section-title-band {
+    // Keeps the height of the row without a slide title.
+    context if utils.current-heading(level: 2, depth: self.slide-level) == none {
+      hide[X]
+    } else {
+      text(weight: "bold", _fitted-heading(2, depth: self.slide-level))
+    }
+  } else {
+    // Resolves the headings here, since measured content in a context may resolve on another page.
+    context {
+      let headings = (1, 2).map(level => utils.current-heading(level: level, depth: self.slide-level))
+      let long(level) = {
+        let it = headings.at(level - 1)
+        if it.numbering != none { numbering(it.numbering, ..counter(heading).at(it.location())) + h(.3em) }
+        it.body
+      }
+      let short(level) = utils.display-current-short-heading(level: level, depth: self.slide-level)
+      let line(section, title) = {
+        if headings.at(0) != none { section(1) }
+        if headings.at(0) != none and headings.at(1) != none [ --- ]
+        if headings.at(1) != none { text(weight: "bold", title(2)) }
+      }
+      _fit-line(line(long, long), line(short, long), line(short, short))
+    }
+  }
+  let strip = block(
+    width: 100%,
+    fill: self.colors.primary,
+    _header-grid(
+      self,
+      _band-row(_fitted-heading(1, depth: self.slide-level), none, none, self.colors.on-primary),
+      _title-row(
+        self,
+        title-line,
+        none,
+        self.colors.on-primary,
+        weight: "regular",
+      ),
+      block(height: 2pt),
+    ),
+  )
+  block(height: self.page.margin.top, strip)
+}

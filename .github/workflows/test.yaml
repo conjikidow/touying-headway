@@ -50,6 +50,7 @@ jobs:
           files_yaml: |
             shared:
               - 'lib.typ'
+              - 'src/**'
               - 'typst.toml'
               - '.github/workflows/test.yaml'
             test_helpers:
