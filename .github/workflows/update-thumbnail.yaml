@@ -8,6 +8,7 @@ on:
       - reopened
     paths:
       - 'lib.typ'
+      - 'src/**'
       - 'template/**'
       - 'thumbnail.png'
       - 'typst.toml'
