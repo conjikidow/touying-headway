@@ -5,6 +5,9 @@
     ':semanticCommitTypeAll(build)',
   ],
   minimumReleaseAge: '3 days',
+  gitIgnoredAuthors: [
+    'github-actions[bot]@users.noreply.github.com',
+  ],
   labels: [
     'automated',
     'dependencies',
