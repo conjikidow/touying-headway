@@ -39,7 +39,7 @@ To use the theme in an existing document, import it and apply `headway-theme`:
 Summarize the latest results here.
 ```
 
-The [guided tour](examples/tour/main.typ) shows the features of the theme and of Touying, slide by slide.
+The [guided tour](examples/tour/main.pdf) ([source](examples/tour/main.typ)) shows the features of the theme and of Touying, slide by slide.
 
 ## Configuration
 
