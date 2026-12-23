@@ -1,4 +1,4 @@
-name: Update thumbnail
+name: Update previews
 
 on:
   pull_request:
@@ -10,11 +10,13 @@ on:
       - 'lib.typ'
       - 'src/**'
       - 'template/**'
+      - 'examples/**'
       - 'thumbnail.png'
       - 'typst.toml'
       - 'scripts/generate-thumbnail.sh'
+      - 'scripts/generate-examples.sh'
       - 'scripts/template.sh'
-      - '.github/workflows/update-thumbnail.yaml'
+      - '.github/workflows/update-previews.yaml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -27,8 +29,8 @@ defaults:
 permissions: {}
 
 jobs:
-  update-thumbnail:
-    name: Update thumbnail
+  update-previews:
+    name: Update previews
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -75,6 +77,19 @@ jobs:
             echo 'changed=true' >> "${GITHUB_OUTPUT}"
           fi
 
+      - name: Generate example PDFs
+        run: scripts/generate-examples.sh
+
+      - name: Detect example PDF changes
+        id: example-changes
+        run: |
+          if [[ -z "$(git status --porcelain -- 'examples/*/main.pdf')" ]]; then
+            echo 'No changes in the example PDFs'
+            echo 'changed=false' >> "${GITHUB_OUTPUT}"
+          else
+            echo 'changed=true' >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Check the thumbnail
         if: >-
           steps.thumbnail-changes.outputs.changed == 'true'
@@ -85,8 +100,18 @@ jobs:
           echo "::error::${THUMBNAIL} is out of date. Run scripts/generate-thumbnail.sh and commit the result."
           exit 1
 
+      - name: Check the example PDFs
+        if: >-
+          steps.example-changes.outputs.changed == 'true'
+          && steps.app-token.outputs.token == ''
+        run: |
+          echo '::error::The example PDFs are out of date. Run scripts/generate-examples.sh and commit the result.'
+          exit 1
+
       - name: Configure Git user
-        if: steps.thumbnail-changes.outputs.changed == 'true'
+        if: >-
+          steps.thumbnail-changes.outputs.changed == 'true'
+          || steps.example-changes.outputs.changed == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
@@ -99,6 +124,15 @@ jobs:
           git add "${THUMBNAIL}"
           git commit --message='chore(template): update thumbnail'
 
+      - name: Commit example PDFs
+        if: steps.example-changes.outputs.changed == 'true'
+        run: |
+          git add -- 'examples/*/main.pdf'
+          git commit --message='chore(examples): update example PDFs'
+
+      # One push for both commits, so that the next run sees them together.
       - name: Push to the head branch
-        if: steps.thumbnail-changes.outputs.changed == 'true'
+        if: >-
+          steps.thumbnail-changes.outputs.changed == 'true'
+          || steps.example-changes.outputs.changed == 'true'
         run: git push origin "HEAD:${GITHUB_HEAD_REF}"
