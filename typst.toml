@@ -5,10 +5,11 @@ compiler = "0.15.0"
 entrypoint = "lib.typ"
 authors = ["Riki Nakamura <@conjikidow>"]
 license = "MIT AND MIT-0"
-description = "A clean, configurable slide theme for Touying."
+description = "Clean, configurable slide theme for Touying."
 repository = "https://github.com/conjikidow/touying-headway"
 keywords = ["touying", "slides", "presentation", "academic"]
 categories = ["presentation"]
+exclude = ["/examples/"]
 
 [template]
 path = "template"
