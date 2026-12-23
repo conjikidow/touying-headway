@@ -88,7 +88,7 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 - `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
   (default: `auto`, which uses `on-primary`).
 - `footer`: [Dictionary] Footer layout and content (see [Footer](#footer)).
-- `font`: [String, array, or `none`] Font families (default: `none`, which keeps the current font).
+- `font`: [String, array, dictionary, or `none`] Font families (default: `none`, which keeps the current font).
 - `aspect-ratio`: [String] Slide proportions in `"W-H"` format (default: `"16-9"`).
 - `language`: [String] Typst text language (default: `"en"`).
 - `font-size`: [Length] Base text size (default: `24pt`).
@@ -122,7 +122,7 @@ Headway provides these preset functions for the columns:
 - `footer-date`: `short-date` if set, otherwise `date`.
 - `footer-title`: `short-title` if set, otherwise `title`.
 - `footer-author`: `short-author` if set, otherwise the first author of `author`, followed by "et al." if there are several.
-- `footer-slide-number`: Current and total slide numbers, such as `3 / 10`.
+- `footer-slide-number`: Current and total slide numbers, such as `3 / 10`, with appendix slides left out of the total.
 
 By default, the footer shows the date on the left, the title in the center, and the slide numbers on the right.
 Use the presets in any column, such as `footer: (columns: (1fr, 32%, 18%), left: footer-title, center: footer-author)`.
@@ -160,7 +160,7 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 
 ### Title slide
 
-`#title-slide()` shows the fields from `config-info(...)`.
+`#title-slide()` shows the title, subtitle, author, institution, contact, and date from `config-info(...)`.
 Pass any of those fields to `title-slide(...)` to override them on that slide only.
 The footer and the PDF metadata keep the values from `config-info(...)`.
 
@@ -200,7 +200,7 @@ To show a shorter text where the long one does not fit, give the heading a short
 
 - `title`: [Content or `none`] Optional block heading (default: `none`).
 - `color`: [Color or `auto`] Base color for the block (default: `auto`, which uses `primary`).
-- `title-color`: [Paint or `auto`] Heading fill (default: `auto`, which uses `on-primary` on `primary`, otherwise `white`).
+- `title-color`: [Paint or `auto`] Heading text fill (default: `auto`, which uses `on-primary` on `primary`, otherwise `white`).
 - Body: [Content] Block contents (required positional argument).
 
 ```typ no-run

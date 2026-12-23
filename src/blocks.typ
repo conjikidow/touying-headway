@@ -66,11 +66,13 @@
   }
 }
 
-// content-block
-// - title (content or none): The title of the block. Default is `none`.
-// - color (color or auto): The block color. Defaults to the theme primary color.
-// - title-color (color or auto): The title color. Defaults to on-primary for primary-colored blocks and white otherwise.
-// - it (content): The content of the block.
+/// Shows a block with an optional heading.
+///
+/// - title (content, none): Optional block heading.
+/// - color (color, auto): Base color for the block. `auto` uses `primary`.
+/// - title-color (color, gradient, tiling, auto): Heading text fill. `auto` uses `on-primary` on `primary`, otherwise `white`.
+/// - it (content): Block contents.
+/// -> content
 #let content-block(
   title: none,
   color: auto,

@@ -3,6 +3,14 @@
 #import "footer.typ": _footer
 #import "header.typ": _notes-header, _slide-header, _titleless-header
 
+/// Regular slide, with the header, the progress line, and the footer.
+///
+/// - config (dictionary): The configuration of the slide, built with the `config-xxx` functions.
+/// - repeat (int, auto): The number of subslides. `auto` counts them from the animations; give a number when callback-style helpers such as `utils.only` and `utils.alternatives` need more.
+/// - setting (function): Set and show rules for the body of the slide.
+/// - composer (function, array, int, auto): The layout of the bodies, such as `2` or `(1fr, 2fr)` for two columns.
+/// - bodies (content, function): The contents of the slide, each content or a function of `self`.
+/// -> content
 #let slide(
   config: (:),
   repeat: auto,
@@ -32,6 +40,10 @@
   )
 })
 
+/// Title slide, which shows the title, subtitle, author, institution, contact, and date from `config-info`.
+///
+/// - args (any): Any of those fields, given by name, which replace them on this slide only, such as `subtitle: [Appendix]`.
+/// -> content
 #let title-slide(..args) = touying-slide-wrapper(self => {
   let info = self.info + args.named()
   let body = {
@@ -95,6 +107,12 @@
   touying-slide(self: self, body)
 })
 
+/// Section divider slide, which Touying inserts at the start of each section when `section-divider` is `true`.
+///
+/// - level (int, auto): The level of the heading to show. `auto` shows the last heading of any level.
+/// - numbered (bool): Whether to show the number of the heading.
+/// - body (content, none): The body of the section, passed by Touying.
+/// -> content
 #let new-section-slide(
   level: 1,
   numbered: true,
