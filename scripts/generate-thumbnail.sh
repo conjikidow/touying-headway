@@ -16,6 +16,10 @@ package_path="${work_dir}/packages"
 mkdir -p "${package_path}/preview/${name}"
 ln -s "${repository_dir}" "${package_path}/preview/${name}/${version}"
 typst init --package-path="${package_path}" "@preview/${name}:${version}" "${work_dir}/project"
+if ! grep -qF "\"@preview/${name}:${version}\"" "${work_dir}/project/main.typ"; then
+  echo "::error::The template does not import @preview/${name}:${version}"
+  exit 1
+fi
 
 # The fixed creation timestamp makes `datetime.today()` in the template reproducible.
 typst compile \
