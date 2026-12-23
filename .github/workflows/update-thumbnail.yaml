@@ -12,6 +12,7 @@ on:
       - 'thumbnail.png'
       - 'typst.toml'
       - 'scripts/generate-thumbnail.sh'
+      - 'scripts/template.sh'
       - '.github/workflows/update-thumbnail.yaml'
 
 concurrency:
@@ -63,7 +64,8 @@ jobs:
       - name: Detect thumbnail changes
         id: thumbnail-changes
         run: |
-          thumbnail="$(sed -nE '/^\[template\]$/,/^\[/s/^thumbnail = "(.*)"$/\1/p' typst.toml)"
+          source scripts/template.sh
+          thumbnail="$(read_manifest template thumbnail)"
           echo "thumbnail=${thumbnail}" >> "${GITHUB_OUTPUT}"
           if [[ -z "$(git status --porcelain -- "${thumbnail}")" ]]; then
             echo "No changes in ${thumbnail}"

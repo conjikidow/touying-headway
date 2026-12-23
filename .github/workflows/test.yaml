@@ -58,6 +58,8 @@ jobs:
               - 'tests/**'
             template:
               - 'template/**'
+              - 'scripts/template.sh'
+              - 'scripts/test-template.sh'
 
       - name: Determine the suites to test
         id: suites
@@ -139,19 +141,7 @@ jobs:
           typst-version: '~0.15.0'
 
       - name: Test the template
-        run: |
-          name="$(sed -nE '/^\[package\]$/,/^\[/s/^name = "(.*)"$/\1/p' typst.toml)"
-          version="$(sed -nE '/^\[package\]$/,/^\[/s/^version = "(.*)"$/\1/p' typst.toml)"
-          entrypoint="$(sed -nE '/^\[template\]$/,/^\[/s/^entrypoint = "(.*)"$/\1/p' typst.toml)"
-          package_path="${RUNNER_TEMP}/packages"
-          mkdir -p "${package_path}/preview/${name}"
-          ln -s "${GITHUB_WORKSPACE}" "${package_path}/preview/${name}/${version}"
-          typst init --package-path="${package_path}" "@preview/${name}:${version}" "${RUNNER_TEMP}/project"
-          if ! grep -qF "\"@preview/${name}:${version}\"" "${RUNNER_TEMP}/project/${entrypoint}"; then
-            echo "::error::The template does not import @preview/${name}:${version}"
-            exit 1
-          fi
-          typst compile --package-path="${package_path}" "${RUNNER_TEMP}/project/${entrypoint}"
+        run: scripts/test-template.sh
 
   check-test-results:
     name: Check test results
