@@ -124,7 +124,8 @@
 }
 
 #let footer-slide-number(self) = {
-  context utils.slide-counter.display() + " / " + utils.last-slide-number
+  // The left-to-right isolate keeps "1 / 2" in this order in right-to-left text.
+  context "\u{2066}" + utils.slide-counter.display() + " / " + utils.last-slide-number + "\u{2069}"
 }
 
 #let _footer(self, fill, foreground) = context {
