@@ -150,21 +150,54 @@
   )
 }
 
+// Shows the first line that fits, or shrinks the last one, keeping its height so the rows below stay in place.
+#let _fit-line(..lines) = layout(size => {
+  for line in lines.pos() {
+    if measure(line).width <= size.width { return line }
+  }
+  let body = lines.pos().last()
+  let natural = measure(body)
+  box(height: natural.height, align(horizon, scale(
+    size.width / natural.width * 100%,
+    reflow: true,
+    box(width: natural.width, body),
+  )))
+})
+
+// Shrinks in the heading style, so Touying first switches to a short heading.
+#let _fitted-heading(level, depth: 9999) = utils.display-current-heading(
+  level: level,
+  depth: depth,
+  style: it => {
+    // A short heading is a dictionary.
+    let location = if type(it) == dictionary { it.heading-location } else { it.location() }
+    _fit-line({
+      if it.numbering != none {
+        numbering(it.numbering, ..counter(heading).at(location)) + h(.3em)
+      }
+      it.body
+    })
+  },
+)
+
+#let _beside-logo(body, logo, foreground) = grid(
+  columns: (1fr, auto),
+  column-gutter: if logo == none { 0pt } else { 1em },
+  body, _header-logo-slot(logo, foreground),
+)
+
 #let _band-row(section, logo, fill, foreground) = block(
   inset: (x: .5em),
   fill: fill,
-  components.left-and-right(
-    align(horizon + left, text(fill: foreground, size: .8em, section)),
-    _header-logo-slot(logo, foreground),
-  ),
+  _beside-logo(align(horizon + start, text(fill: foreground, size: .8em, section)), logo, foreground),
 )
 
 #let _title-row(self, title, logo, foreground, weight: "bold") = {
-  let title = align(horizon + left, text(fill: foreground, weight: weight, size: 1.2em, title))
+  let title = align(horizon + start, text(fill: foreground, weight: weight, size: 1.2em, title))
   if self.store.section-title-band {
     block(inset: (x: 1em), title)
   } else {
-    block(inset: (x: .5em), components.left-and-right(title, _header-logo-slot(logo, foreground)))
+    block(inset: (x: .5em), _beside-logo(title, logo, foreground))
   }
 }
 
@@ -198,14 +231,14 @@
   let header(self) = _header-grid(
     self,
     _band-row(
-      utils.call-or-display(self, utils.display-current-heading(level: 1)),
+      utils.call-or-display(self, _fitted-heading(1)),
       self.store.logo.section-title-band,
       self.colors.primary,
       self.colors.on-primary,
     ),
     _title-row(
       self,
-      utils.call-or-display(self, utils.display-current-heading(level: 2)),
+      utils.call-or-display(self, _fitted-heading(2)),
       self.store.logo.main,
       self.colors.foreground,
     ),
@@ -384,19 +417,29 @@
   self: self,
   header: self => {
     set text(size: self.store.font-size)
-    let section = utils.display-current-heading(level: 1, depth: self.slide-level)
-    let title = text(weight: "bold", utils.display-current-heading(level: 2, depth: self.slide-level))
     let title-line = if self.store.section-title-band {
       // Keeps the height of the row without a slide title.
-      context if utils.current-heading(level: 2, depth: self.slide-level) == none { hide[X] } else { title }
+      context if utils.current-heading(level: 2, depth: self.slide-level) == none {
+        hide[X]
+      } else {
+        text(weight: "bold", _fitted-heading(2, depth: self.slide-level))
+      }
     } else {
+      // Resolves the headings here, since measured content in a context may resolve on another page.
       context {
-        section
-        if (
-          utils.current-heading(level: 1, depth: self.slide-level) != none
-            and utils.current-heading(level: 2, depth: self.slide-level) != none
-        ) [ --- ]
-        title
+        let headings = (1, 2).map(level => utils.current-heading(level: level, depth: self.slide-level))
+        let long(level) = {
+          let it = headings.at(level - 1)
+          if it.numbering != none { numbering(it.numbering, ..counter(heading).at(it.location())) + h(.3em) }
+          it.body
+        }
+        let short(level) = utils.display-current-short-heading(level: level, depth: self.slide-level)
+        let line(section, title) = {
+          if headings.at(0) != none { section(1) }
+          if headings.at(0) != none and headings.at(1) != none [ --- ]
+          if headings.at(1) != none { text(weight: "bold", title(2)) }
+        }
+        _fit-line(line(long, long), line(short, long), line(short, short))
       }
     }
     let strip = block(
@@ -404,7 +447,7 @@
       fill: self.colors.primary,
       _header-grid(
         self,
-        _band-row(section, none, none, self.colors.on-primary),
+        _band-row(_fitted-heading(1, depth: self.slide-level), none, none, self.colors.on-primary),
         _title-row(
           self,
           title-line,
