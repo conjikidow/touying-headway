@@ -4,6 +4,10 @@ set -euo pipefail
 repository_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 name="$(sed -nE 's/^name = "(.*)"$/\1/p' "${repository_dir}/typst.toml")"
 version="$(sed -nE 's/^version = "(.*)"$/\1/p' "${repository_dir}/typst.toml")"
+if [[ -z ${name} || -z ${version} ]]; then
+  echo '::error::Failed to read the package name and version from typst.toml'
+  exit 1
+fi
 
 work_dir="$(mktemp -d)"
 trap 'rm -rf "${work_dir}"' EXIT
