@@ -1,6 +1,7 @@
 # Touying Headway
 
 [![Typst Version](https://img.shields.io/badge/typst-0.15-239DAD.svg?style=flat&logo=typst&logoColor=white)](https://typst.app/)
+[![License](https://img.shields.io/badge/license-MIT%20AND%20MIT--0-blue.svg?style=flat)](#license)
 [![styled with typstyle](https://img.shields.io/badge/styled_with-typstyle-024a51.svg?style=flat)](https://github.com/typstyle-rs/typstyle)
 [![prek](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/j178/prek/master/docs/assets/badge-v0.json)](https://github.com/j178/prek)
 
@@ -192,3 +193,11 @@ Use `#alert[Important point]` to highlight inline text.
 Alerts appear in bold in the `accent` color from `config-colors(...)`.
 To change their style, pass a function to `config-methods(alert: ...)`.
 For example, `config-methods(alert: (self: none, it) => text(fill: self.colors.accent, it))` shows alerts in color only.
+
+## License
+
+The theme and all other files are licensed under the [MIT License](LICENSE-MIT),
+except for the content in the `template` and `examples` directories.
+
+The content in those directories is licensed under [MIT-0](LICENSE-MIT-0) instead,
+so that you can build your presentation on it without carrying a notice along.
