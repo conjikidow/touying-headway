@@ -21,14 +21,19 @@ defaults:
 permissions: {}
 
 jobs:
-  determine-suites:
-    name: Determine suites
+  determine-tests:
+    name: Determine tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     outputs:
       suites: ${{ steps.suites.outputs.suites }}
+      template: >-
+        ${{
+          steps.changed-files.outputs.shared_any_modified == 'true'
+          || steps.changed-files.outputs.template_any_modified == 'true'
+        }}
 
     steps:
       - name: Check out the repository
@@ -45,16 +50,22 @@ jobs:
           files_yaml: |
             shared:
               - 'lib.typ'
-              - 'tests/*'
               - 'typst.toml'
               - '.github/workflows/test.yaml'
+            test_helpers:
+              - 'tests/*'
             tests:
               - 'tests/**'
+            template:
+              - 'template/**'
+              - 'scripts/template.sh'
+              - 'scripts/test-template.sh'
 
       - name: Determine the suites to test
         id: suites
         env:
           SHARED_MODIFIED: ${{ steps.changed-files.outputs.shared_any_modified }}
+          TEST_HELPERS_MODIFIED: ${{ steps.changed-files.outputs.test_helpers_any_modified }}
           MODIFIED_TEST_FILES: ${{ steps.changed-files.outputs.tests_all_modified_files }}
         run: |
           mapfile -t misplaced_tests < <(find tests -maxdepth 2 -name test.typ)
@@ -67,7 +78,7 @@ jobs:
             echo '::error::Found no test suites under tests/'
             exit 1
           fi
-          if [[ ${SHARED_MODIFIED} == 'true' ]]; then
+          if [[ ${SHARED_MODIFIED} == 'true' || ${TEST_HELPERS_MODIFIED} == 'true' ]]; then
             suites=("${all_suites[@]}")
           else
             suites=()
@@ -82,14 +93,14 @@ jobs:
 
   test-typst:
     name: Test Typst (${{ matrix.suite }})
-    needs: determine-suites
-    if: needs.determine-suites.outputs.suites != '[]'
+    needs: determine-tests
+    if: needs.determine-tests.outputs.suites != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON(needs.determine-suites.outputs.suites) }}
+        suite: ${{ fromJSON(needs.determine-tests.outputs.suites) }}
     permissions:
       contents: read
 
@@ -109,11 +120,35 @@ jobs:
           SUITE: ${{ matrix.suite }}
         run: tt run --no-fail-fast --expression="regex:^${SUITE}/"
 
+  test-template:
+    name: Test template
+    needs: determine-tests
+    if: needs.determine-tests.outputs.template == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: '~0.15.0'
+
+      - name: Test the template
+        run: scripts/test-template.sh
+
   check-test-results:
     name: Check test results
     needs:
-      - determine-suites
+      - determine-tests
       - test-typst
+      - test-template
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10

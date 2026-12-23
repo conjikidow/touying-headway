@@ -1,0 +1,103 @@
+name: Update thumbnail
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - 'lib.typ'
+      - 'template/**'
+      - 'thumbnail.png'
+      - 'typst.toml'
+      - 'scripts/generate-thumbnail.sh'
+      - 'scripts/template.sh'
+      - '.github/workflows/update-thumbnail.yaml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+permissions: {}
+
+jobs:
+  update-thumbnail:
+    name: Update thumbnail
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        if: >-
+          github.event.pull_request.head.repo.full_name == github.repository
+          && vars.GH_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Check out the head branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.head_ref }}
+          token: ${{ steps.app-token.outputs.token || github.token }}
+          persist-credentials: ${{ steps.app-token.outputs.token != '' }}
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: '~0.15.0'
+
+      - name: Generate thumbnail
+        run: scripts/generate-thumbnail.sh
+
+      - name: Detect thumbnail changes
+        id: thumbnail-changes
+        run: |
+          source scripts/template.sh
+          thumbnail="$(read_manifest template thumbnail)"
+          echo "thumbnail=${thumbnail}" >> "${GITHUB_OUTPUT}"
+          if [[ -z "$(git status --porcelain -- "${thumbnail}")" ]]; then
+            echo "No changes in ${thumbnail}"
+            echo 'changed=false' >> "${GITHUB_OUTPUT}"
+          else
+            echo 'changed=true' >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Check the thumbnail
+        if: >-
+          steps.thumbnail-changes.outputs.changed == 'true'
+          && steps.app-token.outputs.token == ''
+        env:
+          THUMBNAIL: ${{ steps.thumbnail-changes.outputs.thumbnail }}
+        run: |
+          echo "::error::${THUMBNAIL} is out of date. Run scripts/generate-thumbnail.sh and commit the result."
+          exit 1
+
+      - name: Configure Git user
+        if: steps.thumbnail-changes.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+
+      - name: Commit thumbnail
+        if: steps.thumbnail-changes.outputs.changed == 'true'
+        env:
+          THUMBNAIL: ${{ steps.thumbnail-changes.outputs.thumbnail }}
+        run: |
+          git add "${THUMBNAIL}"
+          git commit --message='chore(template): update thumbnail'
+
+      - name: Push to the head branch
+        if: steps.thumbnail-changes.outputs.changed == 'true'
+        run: git push origin "HEAD:${GITHUB_HEAD_REF}"

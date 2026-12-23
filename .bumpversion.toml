@@ -7,3 +7,8 @@ tag = false
 filename = "typst.toml"
 search = 'version = "{current_version}"'
 replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "template/main.typ"
+search = "@preview/touying-headway:{current_version}"
+replace = "@preview/touying-headway:{new_version}"

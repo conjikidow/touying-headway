@@ -5,6 +5,9 @@
     ':semanticCommitTypeAll(build)',
   ],
   minimumReleaseAge: '3 days',
+  gitIgnoredAuthors: [
+    'github-actions[bot]@users.noreply.github.com',
+  ],
   labels: [
     'automated',
     'dependencies',
@@ -102,6 +105,20 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
+        'jobs.*.steps[$exists(env.SHFMT_VERSION)].{ "currentValue": env.SHFMT_VERSION }',
+      ],
+      depNameTemplate: 'mvdan/sh',
+      datasourceTemplate: 'go',
+      packageNameTemplate: 'mvdan.cc/sh/v3',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      customType: 'jsonata',
+      managerFilePatterns: [
+        '/^\\.github/workflows/.*\\.ya?ml$/',
+      ],
+      fileFormat: 'yaml',
+      matchStrings: [
         'jobs.*.steps[$substringBefore(uses, "@") = "tombi-toml/setup-tombi"].{ "currentValue": with.version }',
       ],
       depNameTemplate: 'tombi-toml/tombi',
@@ -114,7 +131,7 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
-        'jobs.*.steps[$substringBefore(uses, "@") = "conjikidow/typst-pdf-diff-action" and $substring($string(with."typst-version"), 0, 1) = "~"].{ "currentValue": with."typst-version" }',
+        'jobs.*.steps[$substringBefore(uses, "@") in ["conjikidow/typst-pdf-diff-action", "typst-community/setup-typst"] and $substring($string(with."typst-version"), 0, 1) = "~"].{ "currentValue": with."typst-version" }',
       ],
       depNameTemplate: 'typst/typst',
       datasourceTemplate: 'github-releases',
@@ -257,6 +274,28 @@
       groupName: 'rumdl',
     },
     {
+      description: 'Compare ShellCheck versions as PEP 440, as Renovate would otherwise take its four-part hook tags such as v0.11.0.1-1 for prereleases and never offer them',
+      matchDepNames: [
+        'shellcheck-py/shellcheck-py',
+      ],
+      versioning: 'pep440',
+      groupName: 'shellcheck',
+    },
+    {
+      description: 'Compare shfmt hook versions as PEP 440, as Renovate would otherwise take its -N tags such as v3.14.1-1 for prereleases and never offer them',
+      matchDepNames: [
+        'scop/pre-commit-shfmt',
+      ],
+      versioning: 'pep440',
+    },
+    {
+      matchDepNames: [
+        'mvdan/sh',
+        'scop/pre-commit-shfmt',
+      ],
+      groupName: 'shfmt',
+    },
+    {
       matchDepNames: [
         'tombi-toml/setup-tombi',
         'tombi-toml/tombi',
@@ -282,7 +321,7 @@
       commitMessageTopic: 'Typst',
       commitMessageExtra: '{{{newMajor}}}.{{{newMinor}}}',
       prBodyNotes: [
-        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: the CI build matrix and the README badge gain it, and the PDF diff switches to it. A place the diff leaves out already has it, or is in a form Renovate does not update, such as an exact version: check it by hand before merging. Close it to keep the current supported versions; Renovate offers the next Typst minor release again.',
+        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: each place the diff changes either gains it, as a list of versions does, or switches to it. A place the diff leaves out already has it, or is in a form Renovate does not update, such as an exact version: check it by hand before merging. Close it to keep the current supported versions; Renovate offers the next Typst minor release again.',
       ],
     },
     {
