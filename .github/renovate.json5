@@ -102,6 +102,20 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
+        'jobs.*.steps[$exists(env.SHFMT_VERSION)].{ "currentValue": env.SHFMT_VERSION }',
+      ],
+      depNameTemplate: 'mvdan/sh',
+      datasourceTemplate: 'go',
+      packageNameTemplate: 'mvdan.cc/sh/v3',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      customType: 'jsonata',
+      managerFilePatterns: [
+        '/^\\.github/workflows/.*\\.ya?ml$/',
+      ],
+      fileFormat: 'yaml',
+      matchStrings: [
         'jobs.*.steps[$substringBefore(uses, "@") = "tombi-toml/setup-tombi"].{ "currentValue": with.version }',
       ],
       depNameTemplate: 'tombi-toml/tombi',
@@ -255,6 +269,28 @@
         'rvben/rumdl-pre-commit',
       ],
       groupName: 'rumdl',
+    },
+    {
+      description: 'Compare ShellCheck versions as PEP 440, as Renovate would otherwise take its four-part hook tags such as v0.11.0.1-1 for prereleases and never offer them',
+      matchDepNames: [
+        'shellcheck-py/shellcheck-py',
+      ],
+      versioning: 'pep440',
+      groupName: 'shellcheck',
+    },
+    {
+      description: 'Compare shfmt hook versions as PEP 440, as Renovate would otherwise take its -N tags such as v3.14.1-1 for prereleases and never offer them',
+      matchDepNames: [
+        'scop/pre-commit-shfmt',
+      ],
+      versioning: 'pep440',
+    },
+    {
+      matchDepNames: [
+        'mvdan/sh',
+        'scop/pre-commit-shfmt',
+      ],
+      groupName: 'shfmt',
     },
     {
       matchDepNames: [

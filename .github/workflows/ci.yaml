@@ -36,6 +36,7 @@ jobs:
       toml: ${{ steps.changed-files.outputs.toml_any_modified }}
       yaml: ${{ steps.changed-files.outputs.yaml_any_modified }}
       markdown: ${{ steps.changed-files.outputs.markdown_any_modified }}
+      shell: ${{ steps.changed-files.outputs.shell_any_modified }}
       typst: ${{ steps.changed-files.outputs.typst_any_modified }}
 
     steps:
@@ -72,6 +73,10 @@ jobs:
             markdown:
               - '**/*.md'
               - '.rumdl.toml'
+            shell:
+              - '**/*.sh'
+              - '.shellcheckrc'
+              - '.github/problem-matchers/shellcheck.json'
             typst:
               - '**/*.typ'
 
@@ -336,6 +341,81 @@ jobs:
           version: '0.4.1'
           report-type: annotations
 
+  format-shell-scripts:
+    name: Format shell scripts
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.shell == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install shfmt
+        env:
+          SHFMT_VERSION: '3.15.0'
+        run: go install "mvdan.cc/sh/v3/cmd/shfmt@v${SHFMT_VERSION}"
+
+      - name: Format shell scripts
+        run: |
+          git ls-files -z '*.sh' \
+            | xargs -0 -r "$(go env GOPATH)/bin/shfmt" \
+              --write --simplify --indent=2 --binary-next-line --case-indent --space-redirects
+
+      - name: Suggest shell script formatting
+        if: github.event_name == 'pull_request'
+        uses: reviewdog/action-suggester@fd22a83b1ebc13fd8aee5d57b06793fce6f20fb9 # v1.27.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tool_name: shfmt
+          cleanup: false
+
+      - name: Check shell script formatting
+        run: |
+          git diff --name-only | while IFS= read -r file; do
+            echo "::error file=${file},title=shfmt::File is not formatted. Run shfmt."
+          done
+          git diff --exit-code
+
+  lint-shell-scripts:
+    name: Lint shell scripts
+    needs: determine-changes
+    if: >-
+      needs.determine-changes.outputs.shell == 'true'
+      || needs.determine-changes.outputs.github-actions-ci == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.14'
+          enable-cache: false
+
+      - name: Lint shell scripts
+        env:
+          SHELLCHECK_PY_VERSION: '0.11.0.1'
+        run: |
+          echo '::add-matcher::.github/problem-matchers/shellcheck.json'
+          git ls-files -z '*.sh' \
+            | xargs -0 -r uvx --from="shellcheck-py==${SHELLCHECK_PY_VERSION}" shellcheck --format=gcc
+
   format-typst:
     name: Format Typst
     needs: determine-changes
@@ -496,6 +576,8 @@ jobs:
       - lint-toml
       - lint-yaml
       - lint-markdown
+      - format-shell-scripts
+      - lint-shell-scripts
       - format-typst
       - build-typst
       - check-spelling

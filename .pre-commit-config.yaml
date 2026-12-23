@@ -34,6 +34,12 @@ repos:
       - id: rumdl-check
         args: [--fix]
 
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: f610ff2b04f2e83e576ee003a985cff981e338fe  # frozen: v3.15.0-1
+    hooks:
+      - id: shfmt
+        args: [--write, --simplify, --indent=2, --binary-next-line, --case-indent, --space-redirects]
+
   - repo: https://github.com/typstyle-rs/pre-commit-typstyle
     rev: 4e786df5b4b46bac58f9edc45e0f70bf93be492f  # frozen: v0.15.4
     hooks:
@@ -69,6 +75,11 @@ repos:
     hooks:
       - id: yamllint
         args: [--format=standard, --strict]
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
 
   - repo: https://github.com/commitizen-tools/commitizen
     rev: fb3d172721d67324b2b85cce07abe9caa3cea492  # frozen: v4.20.1
