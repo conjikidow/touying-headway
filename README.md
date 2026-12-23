@@ -10,16 +10,18 @@ Use Headway for short or long presentations, from brief project updates to full 
 
 ## Getting started
 
-Compile the [example presentation](examples/main.typ) from the repository root.
+Start a new presentation from the template:
 
 ```sh
-typst compile --root=. examples/main.typ
+typst init @preview/touying-headway:0.1.0
 ```
 
-To start your own deck, create a Typst file at the repository root and import `lib.typ`.
+In the web app, click _Start from template_ and choose Headway.
+
+To use the theme in an existing document, import it and apply `headway-theme`:
 
 ```typ
-#import "lib.typ": *
+#import "@preview/touying-headway:0.1.0": *
 
 #show: headway-theme.with(
   config-info(
@@ -37,13 +39,15 @@ To start your own deck, create a Typst file at the repository root and import `l
 Summarize the latest results here.
 ```
 
+The [example presentation](examples/main.typ) shows more of the features.
+
 ## Configuration
 
 Pass theme options as named arguments to `headway-theme.with(...)`.
 Pass `config-colors(...)` and `config-info(...)` as positional arguments in the same call.
 **Paint** means a Typst color, gradient, or tiling.
 
-```typ
+```typ no-run
 #show: headway-theme.with(
   logo: (
     main: image("institution-logo.svg"),
@@ -160,7 +164,7 @@ Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.i
 Pass any of those fields to `title-slide(...)` to override them on that slide only.
 The footer and the PDF metadata keep the values from `config-info(...)`.
 
-```typ
+```typ no-run
 #title-slide(subtitle: [Appendix])
 ```
 
@@ -171,13 +175,13 @@ The footer and the PDF metadata keep the values from `config-info(...)`.
 - `title-color`: [Paint or `auto`] Heading fill (default: `auto`, which uses `on-primary` on `primary`, otherwise `white`).
 - Body: [Content] Block contents (required positional argument).
 
-```typ
+```typ no-run
 #content-block(title: [Key result])[
   The prototype reduced processing time by 20%.
 ]
 ```
 
-```typ
+```typ no-run
 #content-block(
   title: [Next step],
   color: rgb("#cbe3d4"),
