@@ -168,6 +168,34 @@ The footer and the PDF metadata keep the values from `config-info(...)`.
 #title-slide(subtitle: [Appendix])
 ```
 
+### Headings
+
+Headings split the document into sections and slides:
+
+- `= Name` starts a section.
+  By default, it opens with a section divider slide, and the slides that follow show the name in the section title band.
+- `== Title` starts a new slide with that title.
+- `---` between blank lines starts a new slide that keeps the current title.
+
+```typ no-run
+= Results
+
+== Benchmark
+
+The new method is faster on every dataset.
+
+---
+
+It also uses less memory.
+```
+
+A section name or slide title too long for its line in the header shrinks to fit.
+To show a shorter text where the long one does not fit, give the heading a short version with Touying's `short-heading`:
+
+```typ no-run
+== Results of the Benchmark Across All Configurations on Every Platform #short-heading[Benchmark Results]
+```
+
 ### Content blocks
 
 - `title`: [Content or `none`] Optional block heading (default: `none`).
