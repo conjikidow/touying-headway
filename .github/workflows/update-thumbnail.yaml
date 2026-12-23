@@ -63,8 +63,10 @@ jobs:
       - name: Detect thumbnail changes
         id: thumbnail-changes
         run: |
-          if [[ -z "$(git status --porcelain -- thumbnail.png)" ]]; then
-            echo 'No changes in thumbnail.png'
+          thumbnail="$(sed -nE '/^\[template\]$/,/^\[/s/^thumbnail = "(.*)"$/\1/p' typst.toml)"
+          echo "thumbnail=${thumbnail}" >> "${GITHUB_OUTPUT}"
+          if [[ -z "$(git status --porcelain -- "${thumbnail}")" ]]; then
+            echo "No changes in ${thumbnail}"
             echo 'changed=false' >> "${GITHUB_OUTPUT}"
           else
             echo 'changed=true' >> "${GITHUB_OUTPUT}"
@@ -74,8 +76,10 @@ jobs:
         if: >-
           steps.thumbnail-changes.outputs.changed == 'true'
           && steps.app-token.outputs.token == ''
+        env:
+          THUMBNAIL: ${{ steps.thumbnail-changes.outputs.thumbnail }}
         run: |
-          echo '::error::thumbnail.png is out of date. Run scripts/generate-thumbnail.sh and commit the result.'
+          echo "::error::${THUMBNAIL} is out of date. Run scripts/generate-thumbnail.sh and commit the result."
           exit 1
 
       - name: Configure Git user
@@ -86,8 +90,10 @@ jobs:
 
       - name: Commit thumbnail
         if: steps.thumbnail-changes.outputs.changed == 'true'
+        env:
+          THUMBNAIL: ${{ steps.thumbnail-changes.outputs.thumbnail }}
         run: |
-          git add thumbnail.png
+          git add "${THUMBNAIL}"
           git commit --message='chore(template): update thumbnail'
 
       - name: Push to the head branch
