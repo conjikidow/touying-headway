@@ -9,5 +9,10 @@ repository = "https://github.com/conjikidow/touying-headway"
 keywords = ["touying", "slides", "presentation", "academic"]
 categories = ["presentation"]
 
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
+
 [tool.tytanic.default]
 ppi = 72
