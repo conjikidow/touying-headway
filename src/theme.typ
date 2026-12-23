@@ -11,6 +11,22 @@
   }
 }
 
+/// Applies the Headway theme, as in `#show: headway-theme.with(..)`.
+///
+/// - logo (dictionary): Logos by placement: `main` takes content or `none`, and `section-title-band` and `section-divider` also take `auto`, which inherits `main` and `section-title-band`, respectively.
+/// - section-divider-background (color, gradient, tiling, none, auto): Section divider slide fill. `auto` uses `primary`, and `none` leaves it unfilled.
+/// - section-divider-foreground (color, gradient, tiling, auto): Section divider slide text fill. `auto` uses `on-primary`.
+/// - footer (dictionary): Footer layout and content: `columns` takes the three widths, and `left`, `center`, and `right` each take content, a function of `self`, or `none`.
+/// - font (str, array, dictionary, none): Font families. `none` keeps the current font.
+/// - aspect-ratio (str): Slide proportions in `"W-H"` format, such as `"16-9"`.
+/// - language (str): Typst text language.
+/// - font-size (length): Base text size.
+/// - progress-bar (bool): Show the progress line below the header.
+/// - section-title-band (bool): Show the section name in a band above the slide title.
+/// - section-divider (bool): Insert a section divider slide at the start of each section.
+/// - args (dictionary): More Touying configurations, passed positionally, such as `config-info(..)` and `config-colors(..)`.
+/// - body (content): The presentation.
+/// -> content
 #let headway-theme(
   logo: (:),
   section-divider-background: auto,

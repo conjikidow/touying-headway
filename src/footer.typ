@@ -1,17 +1,29 @@
 #import "deps.typ": *
 
+/// Footer preset: `short-date` if set, otherwise `date`, formatted as `YYYY-MM-DD` if it is a datetime.
+///
+/// - self (dictionary): The Touying slide configuration.
+/// -> content, str, none
 #let footer-date(self) = if not ("short-date" in self.info) or self.info.short-date == auto {
   if type(self.info.date) == datetime { self.info.date.display("[year]-[month]-[day]") } else { self.info.date }
 } else {
   self.info.short-date
 }
 
+/// Footer preset: `short-title` if set, otherwise `title`.
+///
+/// - self (dictionary): The Touying slide configuration.
+/// -> content, str, none
 #let footer-title(self) = if self.info.short-title == auto {
   self.info.title
 } else {
   self.info.short-title
 }
 
+/// Footer preset: `short-author` if set, otherwise the first author of `author`, followed by "et al." if there are several.
+///
+/// - self (dictionary): The Touying slide configuration.
+/// -> content, str, none
 #let footer-author(self) = if not ("short-author" in self.info) or self.info.short-author == auto {
   let author = self.info.author
   if type(author) == array { author.first() + if author.len() > 1 { " et al." } } else { author }
@@ -19,6 +31,10 @@
   self.info.short-author
 }
 
+/// Footer preset: current and total slide numbers, such as `3 / 10`, with appendix slides left out of the total.
+///
+/// - self (dictionary): The Touying slide configuration.
+/// -> content
 #let footer-slide-number(self) = {
   // The left-to-right isolate keeps "1 / 2" in this order in right-to-left text.
   context "\u{2066}" + utils.slide-counter.display() + " / " + utils.last-slide-number + "\u{2069}"
