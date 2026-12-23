@@ -128,7 +128,7 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
-        'jobs.*.steps[$substringBefore(uses, "@") = "conjikidow/typst-pdf-diff-action" and $substring($string(with."typst-version"), 0, 1) = "~"].{ "currentValue": with."typst-version" }',
+        'jobs.*.steps[$substringBefore(uses, "@") in ["conjikidow/typst-pdf-diff-action", "typst-community/setup-typst"] and $substring($string(with."typst-version"), 0, 1) = "~"].{ "currentValue": with."typst-version" }',
       ],
       depNameTemplate: 'typst/typst',
       datasourceTemplate: 'github-releases',
@@ -318,7 +318,7 @@
       commitMessageTopic: 'Typst',
       commitMessageExtra: '{{{newMajor}}}.{{{newMinor}}}',
       prBodyNotes: [
-        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: the CI build matrix and the README badge gain it, and the PDF diff switches to it. A place the diff leaves out already has it, or is in a form Renovate does not update, such as an exact version: check it by hand before merging. Close it to keep the current supported versions; Renovate offers the next Typst minor release again.',
+        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: each place the diff changes either gains it, as a list of versions does, or switches to it. A place the diff leaves out already has it, or is in a form Renovate does not update, such as an exact version: check it by hand before merging. Close it to keep the current supported versions; Renovate offers the next Typst minor release again.',
       ],
     },
     {
