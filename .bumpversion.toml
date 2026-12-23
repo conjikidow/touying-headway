@@ -12,3 +12,8 @@ replace = 'version = "{new_version}"'
 filename = "template/main.typ"
 search = "@preview/touying-headway:{current_version}"
 replace = "@preview/touying-headway:{new_version}"
+
+[[tool.bumpversion.files]]
+filename = "README.md"
+search = "@preview/touying-headway:{current_version}"
+replace = "@preview/touying-headway:{new_version}"
