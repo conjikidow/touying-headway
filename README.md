@@ -214,14 +214,24 @@ To show a shorter text where the long one does not fit, give the heading a short
 ]
 ```
 
+Pass any color directly; the heading text is then white by default:
+
 ```typ no-run
-#content-block(
+#content-block(title: [Note], color: rgb("#2f6f6a"))[
+  The results hold for both datasets.
+]
+```
+
+To pick colors from the theme, so that they follow `config-colors(...)`, write the whole slide as a function of `self`:
+
+```typ no-run
+#slide(self => content-block(
   title: [Next step],
-  color: rgb("#cbe3d4"),
-  title-color: rgb("#234535"),
+  color: self.colors.secondary.lighten(50%),
+  title-color: self.colors.primary,
 )[
   Run the same benchmark on a larger dataset.
-]
+])
 ```
 
 ### Alerts
