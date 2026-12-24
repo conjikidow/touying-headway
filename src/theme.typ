@@ -103,7 +103,7 @@
           },
           bottom: 2pt + color,
         )
-        set table(stroke: frame(self.colors.foreground))
+        set table(inset: (x: .5em, y: .3em), stroke: frame(self.colors.foreground))
         set table.hline(stroke: 1pt + self.colors.foreground)
         set table.vline(stroke: 1pt + self.colors.foreground)
 

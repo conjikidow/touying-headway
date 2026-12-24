@@ -121,7 +121,6 @@
   v(1fr)
   table(
     columns: (auto, auto, auto, 1fr),
-    inset: (x: .4em, y: .5em),
     table.header([Workstream], [Status], [Progress], [Note]),
     [Platform], status(done)[Done], progress(1, done), [Migration finished in September.],
     [Mobile app], status(on-track)[On track], progress(.7, on-track), [Next release planned for January.],
