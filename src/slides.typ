@@ -1,8 +1,7 @@
 #import "deps.typ": *
-#import "fit.typ": _shrink-to-fit
 #import "footer.typ": _default-footer, _footer
 #import "header.typ": _notes-header, _slide-header, _titleless-header
-#import "helpers.typ": _assert-known-keys
+#import "helpers.typ": _assert-known-keys, _shrink-to-fit
 
 /// Regular slide, with the header, the progress line, and the footer.
 ///

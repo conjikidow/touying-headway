@@ -1,3 +1,31 @@
+#import "deps.typ": *
+
+// Shows the first line that fits, or shrinks the last one, keeping its height so the rows below stay in place.
+#let _fit-line(..lines) = layout(size => {
+  for line in lines.pos() {
+    if measure(line).width <= size.width { return line }
+  }
+  let body = lines.pos().last()
+  let natural = measure(body)
+  box(height: natural.height, align(horizon, scale(
+    size.width / natural.width * 100%,
+    reflow: true,
+    box(width: natural.width, body),
+  )))
+})
+
+#let _shrink-to-fit(body) = layout(size => {
+  let natural = measure(body, width: size.width).height
+  if natural <= size.height or size.height <= 0pt { return body }
+  let fits(ratio) = measure(block(width: size.width / ratio, body)).height * ratio <= size.height
+  let (low, high) = (size.height / natural, 1.0)
+  for _ in range(8) {
+    let mid = (low + high) / 2
+    if fits(mid) { low = mid } else { high = mid }
+  }
+  scale(low * 100%, reflow: true, block(width: size.width / low, body))
+})
+
 #let _assert-known-keys(name, given, known-keys) = {
   for key in given.keys() {
     assert(
