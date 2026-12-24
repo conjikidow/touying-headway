@@ -11,6 +11,8 @@
   footer: (
     columns: (20%, 1fr, 20%),
     left: [Internal],
+    background: none,
+    foreground: muted,
   ),
   section-title-band: false,
   section-divider: false,

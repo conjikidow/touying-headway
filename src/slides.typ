@@ -23,11 +23,21 @@
     config-page(
       fill: self.colors.background,
       header: _slide-header,
-      footer: self => _footer(
-        self,
-        self.colors.primary,
-        self.colors.on-primary,
-      ),
+      footer: self => {
+        let background = self.store.footer.at("background", default: auto)
+        let foreground = self.store.footer.at("foreground", default: auto)
+        _footer(
+          self,
+          if background == auto { self.colors.primary } else { background },
+          if foreground != auto {
+            foreground
+          } else if background == none {
+            self.colors.foreground
+          } else {
+            self.colors.on-primary
+          },
+        )
+      },
     ),
   )
   touying-slide(
