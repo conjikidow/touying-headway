@@ -169,28 +169,30 @@ Set one logo for every placement, or override it for the band and the divider sl
 
 == Content Blocks
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  content-block(title: [Key Result])[
-    The new layout fits 20% more content on each slide.
-  ],
-  content-block(
-    title: [Next Step],
-    color: rgb("#8fb3d1"),
-    title-color: rgb("#1f3b5c"),
-  )[
-    Try the layout on a longer presentation.
-  ],
-)
+#slide(self => [
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1em,
+    content-block(title: [Key Result])[
+      The new layout fits 20% more content on each slide.
+    ],
+    content-block(
+      title: [Next Step],
+      color: self.colors.secondary,
+      title-color: self.colors.foreground,
+    )[
+      Try the layout on a longer presentation.
+    ],
+  )
 
-```typ
-#content-block(
-  title: [Next Step],
-  color: rgb("#8fb3d1"),
-  title-color: rgb("#1f3b5c"),
-)[Try the layout on a longer presentation.]
-```
+  ```typ
+  #slide(self => content-block(
+    title: [Next Step],
+    color: self.colors.secondary,
+    title-color: self.colors.foreground,
+  )[Try the layout on a longer presentation.])
+  ```
+])
 
 == Alerts
 
