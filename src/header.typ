@@ -1,5 +1,5 @@
 #import "deps.typ": *
-#import "fit.typ": _fit-line
+#import "helpers.typ": _fit-line
 
 #let _header-logo-slot(logo, foreground) = align(horizon + right, box(
   height: 1.7em,
