@@ -35,7 +35,10 @@ concurrency:
 permissions: {}
 
 env:
-  TYPST_TARGET_FILES: examples/tour/main.typ # Space-separated list of Typst entrypoint files
+  TYPST_TARGET_FILES: >- # Space-separated list of Typst entrypoint files
+    examples/tour/main.typ
+    examples/research-talk/main.typ
+    examples/project-update/main.typ
 
 jobs:
   generate-typst-pdf-diff:

@@ -40,6 +40,11 @@ Summarize the latest results here.
 ```
 
 The [guided tour](examples/tour/main.pdf) ([source](examples/tour/main.typ)) shows the features of the theme and of Touying, slide by slide.
+Two more examples show other designs:
+
+- A [research talk](examples/research-talk/main.pdf) with the section title band ([source](examples/research-talk/main.typ)).
+- A short [project update](examples/project-update/main.pdf) on a dark background, with a compact header
+  ([source](examples/project-update/main.typ)).
 
 ## Configuration
 
