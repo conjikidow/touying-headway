@@ -40,6 +40,15 @@
   context "\u{2066}" + utils.slide-counter.display() + " / " + utils.last-slide-number + "\u{2069}"
 }
 
+#let _default-footer = (
+  columns: (18%, 1fr, 18%),
+  left: footer-date,
+  center: footer-title,
+  right: footer-slide-number,
+  background: auto,
+  foreground: auto,
+)
+
 #let _footer(self, fill, foreground) = context {
   let columns = (self.store.footer.left, self.store.footer.center, self.store.footer.right).map(it => (
     if type(it) == function { it(self) } else { it }

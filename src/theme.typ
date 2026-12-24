@@ -1,15 +1,7 @@
 #import "deps.typ": *
-#import "footer.typ": footer-date, footer-slide-number, footer-title
+#import "footer.typ": _default-footer
+#import "helpers.typ": _assert-known-keys
 #import "slides.typ": _notes, new-section-slide, slide
-
-#let _assert-known-keys(name, given, known-keys) = {
-  for key in given.keys() {
-    assert(
-      key in known-keys,
-      message: "unknown " + name + " key: " + key + " (expected one of: " + known-keys.join(", ") + ")",
-    )
-  }
-}
 
 /// Applies the Headway theme, as in `#show: headway-theme.with(..)`.
 ///
@@ -47,15 +39,7 @@
   let logo = default-logo + logo
   if logo.section-title-band == auto { logo.section-title-band = logo.main }
   if logo.section-divider == auto { logo.section-divider = logo.section-title-band }
-  let default-footer = (
-    columns: (18%, 1fr, 18%),
-    left: footer-date,
-    center: footer-title,
-    right: footer-slide-number,
-    background: auto,
-    foreground: auto,
-  )
-  _assert-known-keys("footer", footer, default-footer.keys())
+  _assert-known-keys("footer", footer, _default-footer.keys())
   show: touying-slides.with(
     config-page(
       ..utils.page-args-from-aspect-ratio(aspect-ratio),
@@ -128,7 +112,7 @@
       logo: logo,
       section-divider-background: section-divider-background,
       section-divider-foreground: section-divider-foreground,
-      footer: default-footer + footer,
+      footer: _default-footer + footer,
       progress-bar: progress-bar,
       section-title-band: section-title-band,
       section-divider: section-divider,
