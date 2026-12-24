@@ -92,7 +92,7 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
   (default: `auto`, which uses `primary`).
 - `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
   (default: `auto`, which uses `on-primary`).
-- `footer`: [Dictionary] Footer layout and content (see [Footer](#footer)).
+- `footer`: [Dictionary] Footer layout, content, and colors (see [Footer](#footer)).
 - `font`: [String, array, dictionary, or `none`] Font families (default: `none`, which keeps the current font).
 - `aspect-ratio`: [String] Slide proportions in `"W-H"` format (default: `"16-9"`).
 - `language`: [String] Typst text language (default: `"en"`).
@@ -116,6 +116,9 @@ For a compact header and a continuous deck, set both `section-title-band` and `s
 - `left`: [Content, function, or `none`] Left column content (default: `footer-date`).
 - `center`: [Content, function, or `none`] Center column content (default: `footer-title`).
 - `right`: [Content, function, or `none`] Right column content (default: `footer-slide-number`).
+- `background`: [Paint, `none`, or `auto`] Band fill on regular slides (default: `auto`, which uses `primary`).
+- `foreground`: [Paint or `auto`] Text fill on regular slides (default: `auto`, which uses `on-primary`,
+  or the `foreground` color of `config-colors` when `background` is `none`).
 
 Each column takes content, a function, or `none`.
 Functions receive the Touying slide configuration as `self`.
