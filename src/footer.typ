@@ -52,7 +52,7 @@
   let cell(alignment: center, it) = rect(
     width: 100%,
     height: 100%,
-    inset: 5mm,
+    inset: (x: 1em),
     outset: 0mm,
     stroke: none,
     align(alignment + horizon, text(fill: foreground, dir: footer-direction, it)),
