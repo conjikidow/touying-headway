@@ -227,8 +227,8 @@ To pick colors from the theme, so that they follow `config-colors(...)`, write t
 ```typ no-run
 #slide(self => content-block(
   title: [Next step],
-  color: self.colors.secondary.lighten(50%),
-  title-color: self.colors.primary,
+  color: self.colors.secondary,
+  title-color: self.colors.foreground,
 )[
   Run the same benchmark on a larger dataset.
 ])
