@@ -41,6 +41,11 @@
 }
 
 #let _footer(self, fill, foreground) = context {
+  let columns = (self.store.footer.left, self.store.footer.center, self.store.footer.right).map(it => (
+    if type(it) == function { it(self) } else { it }
+  ))
+  // Leaves out the band when every column is none, such as a preset without its info.
+  if columns.all(it => it == none) { return }
   let footer-direction = text.dir
   set align(center + bottom)
   set text(size: .5em, dir: ltr)
@@ -56,8 +61,8 @@
   grid(
     columns: self.store.footer.columns,
     rows: (1.5em, auto),
-    cell(alignment: left, utils.call-or-display(self, self.store.footer.left)),
-    cell(utils.call-or-display(self, self.store.footer.center)),
-    cell(alignment: right, utils.call-or-display(self, self.store.footer.right)),
+    cell(alignment: left, [#columns.at(0)]),
+    cell([#columns.at(1)]),
+    cell(alignment: right, [#columns.at(2)]),
   )
 }
