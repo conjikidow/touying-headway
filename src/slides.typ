@@ -47,15 +47,6 @@
 #let title-slide(..args) = touying-slide-wrapper(self => {
   let info = self.info + args.named()
   let body = {
-    if info.title != none {
-      place(hide(heading(
-        level: self.slide-level,
-        info.title,
-        bookmarked: false,
-        outlined: false,
-        numbering: none,
-      )))
-    }
     align(
       center + horizon,
       touying-reduce(_shrink-to-fit, {
@@ -63,7 +54,13 @@
           inset: 2em,
           breakable: false,
           {
-            text(size: 1.6em, fill: self.colors.foreground, strong(info.title))
+            // For the speaker-note panel. A heading would pass the title on to a following slide without one.
+            touying-reduce(
+              title => (
+                metadata((headway-title: title)) + text(size: 1.6em, fill: self.colors.foreground, strong(title))
+              ),
+              info.title,
+            )
             if info.subtitle != none {
               parbreak()
               text(size: 1.2em, fill: self.colors.foreground, info.subtitle)
@@ -96,6 +93,7 @@
   self = utils.merge-dicts(
     self,
     config-common(freeze-slide-counter: true),
+    config-store(title-slide: true),
     config-page(
       fill: self.colors.background,
       header: self => _titleless-header(

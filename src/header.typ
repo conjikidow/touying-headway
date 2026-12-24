@@ -123,12 +123,33 @@
   )
 }
 
+#let _title-slide-title() = {
+  // In a bundle export, other documents have pages with the same numbers.
+  let documents = query(selector(document).before(here()))
+  let carrier = if documents == () { metadata } else { selector(metadata).within(documents.last().location()) }
+  let found = query(carrier).filter(it => (
+    it.location().page() == here().page() and type(it.value) == dictionary and "headway-title" in it.value
+  ))
+  let title = if found != () { found.last().value.headway-title }
+  if title != none {
+    // Keeps the title on one line.
+    show linebreak: [ ]
+    show parbreak: [ ]
+    title
+  }
+}
+
 #let _notes-header(self) = {
   set text(size: self.store.font-size)
+  let title-slide = self.store.at("title-slide", default: false)
   let title-line = if self.store.section-title-band {
     // Keeps the height of the row without a slide title.
-    context if utils.current-heading(level: 2, depth: self.slide-level) == none {
-      hide[X]
+    let blank = hide[X]
+    context if title-slide {
+      let title = _title-slide-title()
+      if title == none { blank } else { text(weight: "bold", _fit-line(title)) }
+    } else if utils.current-heading(level: 2, depth: self.slide-level) == none {
+      blank
     } else {
       text(weight: "bold", _fitted-heading(2, depth: self.slide-level))
     }
@@ -136,16 +157,24 @@
     // Resolves the headings here, since measured content in a context may resolve on another page.
     context {
       let headings = (1, 2).map(level => utils.current-heading(level: level, depth: self.slide-level))
-      let long(level) = {
+      let slide-title = if title-slide { _title-slide-title() } else { auto }
+      let has-title = if slide-title == auto { headings.at(1) != none } else { slide-title != none }
+      let long(level) = if level == 2 and slide-title != auto {
+        slide-title
+      } else {
         let it = headings.at(level - 1)
         if it.numbering != none { numbering(it.numbering, ..counter(heading).at(it.location())) + h(.3em) }
         it.body
       }
-      let short(level) = utils.display-current-short-heading(level: level, depth: self.slide-level)
+      let short(level) = if level == 2 and slide-title != auto {
+        slide-title
+      } else {
+        utils.display-current-short-heading(level: level, depth: self.slide-level)
+      }
       let line(section, title) = {
         if headings.at(0) != none { section(1) }
-        if headings.at(0) != none and headings.at(1) != none [ --- ]
-        if headings.at(1) != none { text(weight: "bold", title(2)) }
+        if headings.at(0) != none and has-title [ --- ]
+        if has-title { text(weight: "bold", title(2)) }
       }
       _fit-line(line(long, long), line(short, long), line(short, short))
     }
