@@ -1,7 +1,8 @@
 #import "deps.typ": *
 #import "fit.typ": _shrink-to-fit
-#import "footer.typ": _footer
+#import "footer.typ": _default-footer, _footer
 #import "header.typ": _notes-header, _slide-header, _titleless-header
+#import "helpers.typ": _assert-known-keys
 
 /// Regular slide, with the header, the progress line, and the footer.
 ///
@@ -18,6 +19,7 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
+  _assert-known-keys("footer", utils.merge-dicts(self, config).store.footer, _default-footer.keys())
   let self = utils.merge-dicts(
     self,
     config-page(
@@ -126,6 +128,7 @@
   numbered: true,
   body,
 ) = touying-slide-wrapper(self => {
+  _assert-known-keys("footer", self.store.footer, _default-footer.keys())
   let foreground = if self.store.section-divider-foreground == auto {
     self.colors.on-primary
   } else {
