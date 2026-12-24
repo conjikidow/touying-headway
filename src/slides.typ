@@ -166,14 +166,26 @@
   touying-slide(self: self, setting: setting, body)
 })
 
-#let _notes(self: none, ..args) = touying-notes(
-  self: self,
-  header: _notes-header,
-  header-fill: none,
-  fill: self.colors.background,
-  note-setting: note => {
-    set text(size: self.store.font-size, fill: self.colors.foreground)
-    block(above: 0pt, pad(x: 1em, note))
-  },
-  ..args,
-)
+#let _notes(self: none, ..args) = context {
+  let slide-text = (size: text.size, fill: text.fill, weight: text.weight)
+  let page-fill = self.page.at("fill", default: page.fill)
+  touying-notes(
+    self: self,
+    header: _notes-header,
+    header-fill: none,
+    fill: self.colors.background,
+    note-setting: note => {
+      set text(size: self.store.font-size, fill: self.colors.foreground)
+      block(above: 0pt, pad(x: 1em, note))
+    },
+    preview-setting: preview => place(top + right, box(
+      stroke: self.colors.foreground,
+      fill: if page-fill in (auto, none) { white } else { page-fill },
+      {
+        set text(..slide-text)
+        scale(x: 25%, y: 25%, reflow: true, preview)
+      },
+    )),
+    ..args,
+  )
+}
