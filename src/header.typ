@@ -44,7 +44,6 @@
   }
 }
 
-// The gaps are 5mm and 1mm at a 24pt font size, and scale with it.
 #let _header-grid(self, band, title, progress) = {
   set align(top)
   if self.store.section-title-band {
