@@ -129,10 +129,12 @@
   body,
 ) = touying-slide-wrapper(self => {
   _assert-known-keys("footer", self.store.footer, _default-footer.keys())
-  let foreground = if self.store.section-divider-foreground == auto {
-    self.colors.on-primary
-  } else {
+  let foreground = if self.store.section-divider-foreground != auto {
     self.store.section-divider-foreground
+  } else if self.store.section-divider-background == none {
+    self.colors.foreground
+  } else {
+    self.colors.on-primary
   }
   let setting(body) = {
     align(
