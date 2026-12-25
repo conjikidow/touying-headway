@@ -18,11 +18,12 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
-  _assert-known-keys("footer", utils.merge-dicts(self, config).store.footer, _default-footer.keys())
+  let merged = utils.merge-dicts(self, config)
+  _assert-known-keys("footer", merged.store.footer, _default-footer.keys())
   let self = utils.merge-dicts(
     self,
     config-page(
-      fill: self.colors.background,
+      fill: merged.colors.background,
       header: _slide-header,
       footer: self => {
         let background = self.store.footer.at("background", default: auto)
