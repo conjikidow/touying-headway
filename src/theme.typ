@@ -5,32 +5,32 @@
 
 /// Applies the Headway theme, as in `#show: headway-theme.with(..)`.
 ///
+/// - aspect-ratio (str): Slide proportions in `"W-H"` format, such as `"16-9"`.
+/// - font (str, array, dictionary, none): Font families. `none` keeps the current font.
+/// - font-size (length): Base text size.
+/// - language (str): Typst text language.
 /// - logo (dictionary): Logos by placement: `main` takes content or `none`, and `section-title-band` and `section-divider` also take `auto`, which inherits `main` and `section-title-band`, respectively.
+/// - section-title-band (bool): Show the section name in a band above the slide title.
+/// - progress-bar (bool): Show the progress line below the header.
+/// - footer (dictionary): Footer layout, content, and colors: `columns` takes the three widths, `left`, `center`, and `right` each take content, a function of `self`, or `none`, and `background` and `foreground` take the band and text fills of regular slides, where `auto` uses `primary` and `on-primary`, or the `foreground` color of `config-colors` without a band.
+/// - section-divider (bool): Insert a section divider slide at the start of each section.
 /// - section-divider-background (color, gradient, tiling, none, auto): Section divider slide fill. `auto` uses `primary`, and `none` leaves it unfilled.
 /// - section-divider-foreground (color, gradient, tiling, auto): Section divider slide text fill. `auto` uses `on-primary`.
-/// - footer (dictionary): Footer layout, content, and colors: `columns` takes the three widths, `left`, `center`, and `right` each take content, a function of `self`, or `none`, and `background` and `foreground` take the band and text fills of regular slides, where `auto` uses `primary` and `on-primary`, or the `foreground` color of `config-colors` without a band.
-/// - font (str, array, dictionary, none): Font families. `none` keeps the current font.
-/// - aspect-ratio (str): Slide proportions in `"W-H"` format, such as `"16-9"`.
-/// - language (str): Typst text language.
-/// - font-size (length): Base text size.
-/// - progress-bar (bool): Show the progress line below the header.
-/// - section-title-band (bool): Show the section name in a band above the slide title.
-/// - section-divider (bool): Insert a section divider slide at the start of each section.
 /// - args (dictionary): More Touying configurations, passed positionally, such as `config-info(..)` and `config-colors(..)`.
 /// - body (content): The presentation.
 /// -> content
 #let headway-theme(
+  aspect-ratio: "16-9",
+  font: none,
+  font-size: 24pt,
+  language: "en",
   logo: (:),
+  section-title-band: true,
+  progress-bar: true,
+  footer: (:),
+  section-divider: true,
   section-divider-background: auto,
   section-divider-foreground: auto,
-  footer: (:),
-  font: none,
-  aspect-ratio: "16-9",
-  language: "en",
-  font-size: 24pt,
-  progress-bar: true,
-  section-title-band: true,
-  section-divider: true,
   ..args,
   body,
 ) = {
@@ -110,12 +110,12 @@
     config-store(
       font-size: font-size,
       logo: logo,
+      section-title-band: section-title-band,
+      progress-bar: progress-bar,
+      footer: _default-footer + footer,
+      section-divider: section-divider,
       section-divider-background: section-divider-background,
       section-divider-foreground: section-divider-foreground,
-      footer: _default-footer + footer,
-      progress-bar: progress-bar,
-      section-title-band: section-title-band,
-      section-divider: section-divider,
     ),
     ..args,
   )
