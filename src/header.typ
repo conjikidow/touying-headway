@@ -1,19 +1,21 @@
 #import "deps.typ": *
 #import "helpers.typ": _fit-line
 
-#let _header-logo-slot(logo, foreground) = align(horizon + right, box(
+#let _header-logo-slot(self, logo, foreground) = align(horizon + right, box(
   height: 1.7em,
   if logo != none {
     context {
       let mark = text(fill: foreground, logo)
+      // Notes on the left or right of a second screen double the page width.
+      let slide-width = if self.show-notes-on-second-screen in (left, right) { page.width / 2 } else { page.width }
       // Leave 0.3em above and below the logo within the 1.7em slot.
       align(horizon, utils.fit-to-height(
         height: 1.1em,
-        width: if page.width == auto { auto } else { page.width / 3 },
-        // Relative widths measure as 0pt without a container, so measure those against the page width instead.
+        width: if slide-width == auto { auto } else { slide-width / 3 },
+        // Relative widths measure as 0pt without a container, so measure those against the slide width instead.
         prescale-width: {
           let natural-width = measure(mark).width
-          if natural-width == 0pt { measure(mark, width: page.width).width } else { natural-width }
+          if natural-width == 0pt { measure(mark, width: slide-width).width } else { natural-width }
         },
         grow: false,
         reflow: false,
@@ -23,16 +25,16 @@
   },
 ))
 
-#let _beside-logo(body, logo, foreground) = grid(
+#let _beside-logo(self, body, logo, foreground) = grid(
   columns: (1fr, auto),
   column-gutter: if logo == none { 0pt } else { 1em },
-  body, _header-logo-slot(logo, foreground),
+  body, _header-logo-slot(self, logo, foreground),
 )
 
-#let _band-row(section, logo, fill, foreground) = block(
+#let _band-row(self, section, logo, fill, foreground) = block(
   inset: (x: .5em),
   fill: fill,
-  _beside-logo(align(horizon + start, text(fill: foreground, size: .8em, section)), logo, foreground),
+  _beside-logo(self, align(horizon + start, text(fill: foreground, size: .8em, section)), logo, foreground),
 )
 
 #let _title-row(self, title, logo, foreground, weight: "bold") = {
@@ -40,7 +42,7 @@
   if self.store.section-title-band {
     block(inset: (x: 1em), title)
   } else {
-    block(inset: (x: .5em), _beside-logo(title, logo, foreground))
+    block(inset: (x: .5em), _beside-logo(self, title, logo, foreground))
   }
 }
 
@@ -83,6 +85,7 @@
 #let _slide-header(self) = _header-grid(
   self,
   _band-row(
+    self,
     utils.call-or-display(self, _fitted-heading(1)),
     self.store.logo.section-title-band,
     self.colors.primary,
@@ -103,7 +106,7 @@
   },
 )
 
-#let _titleless-header(logo, foreground) = {
+#let _titleless-header(self, logo, foreground) = {
   set align(top)
   grid(
     rows: (auto, auto),
@@ -117,7 +120,7 @@
           size: 1.2em,
           [],
         )),
-        _header-logo-slot(logo, foreground),
+        _header-logo-slot(self, logo, foreground),
       ),
     ),
   )
@@ -184,7 +187,7 @@
     fill: self.colors.primary,
     _header-grid(
       self,
-      _band-row(_fitted-heading(1, depth: self.slide-level), none, none, self.colors.on-primary),
+      _band-row(self, _fitted-heading(1, depth: self.slide-level), none, none, self.colors.on-primary),
       _title-row(
         self,
         title-line,

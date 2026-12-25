@@ -108,6 +108,7 @@
     config-page(
       fill: self.colors.background,
       header: self => _titleless-header(
+        self,
         self.store.logo.main,
         self.colors.foreground,
       ),
@@ -159,6 +160,7 @@
         self.store.section-divider-background
       },
       header: self => _titleless-header(
+        self,
         self.store.logo.section-divider,
         foreground,
       ),
