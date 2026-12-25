@@ -1,6 +1,9 @@
 #import "deps.typ": *
 #import "helpers.typ": _fit-line
 
+#let _band-row-gutter = 5mm / 24pt * 1em
+#let _row-gutter = 1mm / 24pt * 1em
+
 #let _header-logo-slot(logo, foreground) = align(horizon + right, box(
   height: 1.7em,
   if logo != none {
@@ -49,7 +52,7 @@
   if self.store.section-title-band {
     grid(
       rows: (auto, auto, auto),
-      row-gutter: 5mm / 24pt * 1em,
+      row-gutter: _band-row-gutter,
       band,
       title,
       progress,
@@ -57,7 +60,7 @@
   } else {
     grid(
       rows: (auto, auto),
-      row-gutter: 1mm / 24pt * 1em,
+      row-gutter: _row-gutter,
       title,
       progress,
     )
@@ -107,7 +110,7 @@
   set align(top)
   grid(
     rows: (auto, auto),
-    row-gutter: 1mm / 24pt * 1em,
+    row-gutter: _row-gutter,
     block(
       inset: (x: .5em),
       components.left-and-right(
