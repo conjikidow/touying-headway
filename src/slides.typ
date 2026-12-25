@@ -18,11 +18,12 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
-  _assert-known-keys("footer", utils.merge-dicts(self, config).store.footer, _default-footer.keys())
+  let merged = utils.merge-dicts(self, config)
+  _assert-known-keys("footer", merged.store.footer, _default-footer.keys())
   let self = utils.merge-dicts(
     self,
     config-page(
-      fill: self.colors.background,
+      fill: merged.colors.background,
       header: _slide-header,
       footer: self => {
         let background = self.store.footer.at("background", default: auto)
@@ -108,6 +109,7 @@
     config-page(
       fill: self.colors.background,
       header: self => _titleless-header(
+        self,
         self.store.logo.main,
         self.colors.foreground,
       ),
@@ -128,21 +130,27 @@
   body,
 ) = touying-slide-wrapper(self => {
   _assert-known-keys("footer", self.store.footer, _default-footer.keys())
-  let foreground = if self.store.section-divider-foreground == auto {
-    self.colors.on-primary
-  } else {
+  let foreground = if self.store.section-divider-foreground != auto {
     self.store.section-divider-foreground
+  } else if self.store.section-divider-background == none {
+    self.colors.foreground
+  } else {
+    self.colors.on-primary
   }
   let setting(body) = {
     align(
       left + horizon,
       {
         show: pad.with(10%)
-        set text(size: 1.5em, fill: foreground, weight: "bold")
+        set text(fill: foreground)
         block(
           breakable: false,
           {
-            utils.display-current-heading(level: level, numbered: numbered)
+            {
+              set text(size: 1.5em, weight: "bold")
+              utils.display-current-heading(level: level, numbered: numbered)
+            }
+            parbreak()
             body
           },
         )
@@ -159,6 +167,7 @@
         self.store.section-divider-background
       },
       header: self => _titleless-header(
+        self,
         self.store.logo.section-divider,
         foreground,
       ),

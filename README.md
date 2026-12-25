@@ -94,8 +94,8 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 - `section-divider`: [Boolean] Insert a section divider slide at the start of each section (default: `true`).
 - `section-divider-background`: [Paint, `none`, or `auto`] Section divider slide fill
   (default: `auto`, which uses `primary`).
-- `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
-  (default: `auto`, which uses `on-primary`).
+- `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill (default: `auto`, which uses `on-primary`,
+  or the `foreground` color of `config-colors` when `section-divider-background` is `none`).
 
 For a gradient on section divider slides, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
 

@@ -15,7 +15,7 @@
 /// - footer (dictionary): Footer layout, content, and colors: `columns` takes the three widths, `left`, `center`, and `right` each take content, a function of `self`, or `none`, and `background` and `foreground` take the band and text fills of regular slides, where `auto` uses `primary` and `on-primary`, or the `foreground` color of `config-colors` without a band.
 /// - section-divider (bool): Insert a section divider slide at the start of each section.
 /// - section-divider-background (color, gradient, tiling, none, auto): Section divider slide fill. `auto` uses `primary`, and `none` leaves it unfilled.
-/// - section-divider-foreground (color, gradient, tiling, auto): Section divider slide text fill. `auto` uses `on-primary`.
+/// - section-divider-foreground (color, gradient, tiling, auto): Section divider slide text fill. `auto` uses `on-primary`, or the `foreground` color of `config-colors` when `section-divider-background` is `none`.
 /// - args (dictionary): More Touying configurations, passed positionally, such as `config-info(..)` and `config-colors(..)`.
 /// - body (content): The presentation.
 /// -> content
