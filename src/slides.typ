@@ -138,11 +138,15 @@
       left + horizon,
       {
         show: pad.with(10%)
-        set text(size: 1.5em, fill: foreground, weight: "bold")
+        set text(fill: foreground)
         block(
           breakable: false,
           {
-            utils.display-current-heading(level: level, numbered: numbered)
+            {
+              set text(size: 1.5em, weight: "bold")
+              utils.display-current-heading(level: level, numbered: numbered)
+            }
+            parbreak()
             body
           },
         )
