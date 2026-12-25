@@ -54,19 +54,19 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 
 ```typ no-run
 #show: headway-theme.with(
+  aspect-ratio: "4-3",
+  font-size: 22pt,
   logo: (
     main: image("institution-logo.svg"),
     section-title-band: image("institution-logo-white.svg"),
   ),
-  section-divider-background: gradient.linear(navy, teal, angle: 45deg),
-  section-divider-foreground: white,
   footer: (
     columns: (24%, 1fr, 18%),
     left: [Quarterly review],
     center: footer-author,
   ),
-  aspect-ratio: "4-3",
-  font-size: 22pt,
+  section-divider-background: gradient.linear(navy, teal, angle: 45deg),
+  section-divider-foreground: white,
   config-colors(
     primary: rgb("#234359"),
     secondary: rgb("#4e809b"),
@@ -75,31 +75,31 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
   config-info(
     title: [Project Update],
     author: [Sample Author],
-    institution: [Sample Institution],
     date: datetime.today(),
+    institution: [Sample Institution],
   ),
 )
 ```
 
 ### Theme options
 
+- `aspect-ratio`: [String] Slide proportions in `"W-H"` format (default: `"16-9"`).
+- `font`: [String, array, dictionary, or `none`] Font families (default: `none`, which keeps the current font).
+- `font-size`: [Length] Base text size (default: `24pt`).
+- `language`: [String] Typst text language (default: `"en"`).
 - `logo`: [Dictionary] Logos by placement (defaults listed below).
   - `main`: [Content or `none`] Logo on the title slide and regular slides without the band (default: `none`).
   - `section-title-band`: [Content, `none`, or `auto`] Section title band logo (default: `auto`, which inherits `main`).
   - `section-divider`: [Content, `none`, or `auto`] Section divider slide logo
     (default: `auto`, which inherits `section-title-band`).
+- `section-title-band`: [Boolean] Show the section name in a band above the slide title (default: `true`).
+- `progress-bar`: [Boolean] Show the progress line below the header (default: `true`).
+- `footer`: [Dictionary] Footer layout, content, and colors (see [Footer](#footer)).
+- `section-divider`: [Boolean] Insert a section divider slide at the start of each section (default: `true`).
 - `section-divider-background`: [Paint, `none`, or `auto`] Section divider slide fill
   (default: `auto`, which uses `primary`).
 - `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
   (default: `auto`, which uses `on-primary`).
-- `footer`: [Dictionary] Footer layout, content, and colors (see [Footer](#footer)).
-- `font`: [String, array, dictionary, or `none`] Font families (default: `none`, which keeps the current font).
-- `aspect-ratio`: [String] Slide proportions in `"W-H"` format (default: `"16-9"`).
-- `language`: [String] Typst text language (default: `"en"`).
-- `font-size`: [Length] Base text size (default: `24pt`).
-- `progress-bar`: [Boolean] Show the progress line below the header (default: `true`).
-- `section-title-band`: [Boolean] Show the section name in a band above the slide title (default: `true`).
-- `section-divider`: [Boolean] Insert a section divider slide at the start of each section (default: `true`).
 
 For example, `logo: (main: image("logo.svg"))` supplies a logo for all placements.
 Use `none` to hide a logo at a placement.
@@ -152,18 +152,18 @@ Pass these fields to `config-colors(...)`.
 Pass these fields to Touying's [`config-info(...)`](https://touying-typ.github.io/docs/reference/configs/config-info).
 
 - `title`: [Content or `none`] Presentation title (default: `none`).
+- `short-title`: [Content or `auto`] Title in the default footer (default: `auto`, which uses `title`).
 - `subtitle`: [Content or `none`] Subtitle on the title slide (default: `none`).
 - `author`: [Content, array of strings, or `none`] Authors on the title slide (default: `none`).
   To format several authors, such as with affiliation marks, pass them all as one content.
-- `institution`: [Content or `none`] Institution on the title slide (default: `none`).
-- `contact`: [Content or `none`] Contact information on the title slide (default: `none`).
+- `short-author`: [Content or `auto`] Author in `footer-author` (default: `auto`, which uses `author`).
 - `date`: [Datetime, content, or `none`] Presentation date (default: `none`).
   The title slide formats a datetime as `[month repr:long] [day padding:none], [year]`;
   override this with `config-common(datetime-format: ...)`.
-- `short-title`: [Content or `auto`] Title in the default footer (default: `auto`, which uses `title`).
 - `short-date`: [Content or `auto`] Date in the default footer (uses `date` when omitted or set to `auto`,
   formatted as `[year]-[month]-[day]` if it is a datetime).
-- `short-author`: [Content or `auto`] Author in `footer-author` (default: `auto`, which uses `author`).
+- `institution`: [Content or `none`] Institution on the title slide (default: `none`).
+- `contact`: [Content or `none`] Contact information on the title slide (default: `none`).
 
 ## Slide content
 

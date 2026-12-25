@@ -7,11 +7,11 @@
 #show: headway-theme.with(
   config-info(
     title: [Touying Headway],
-    subtitle: [A Guided Tour of the Theme],
     short-title: [Headway Tour],
+    subtitle: [A Guided Tour of the Theme],
     author: [Sample Author],
-    institution: [Sample Institution],
     date: datetime(year: 2026, month: 12, day: 15),
+    institution: [Sample Institution],
   ),
 )
 
@@ -102,11 +102,11 @@ Set both to `false` for a compact header and a continuous deck.
 #table(
   columns: (auto, 1fr),
   table.header([Option], [Effect]),
+  [`aspect-ratio`], [Slide proportions, such as `"16-9"` or `"4-3"`.],
+  [`font`, `font-size`], [Font families and base text size.],
+  [`progress-bar`], [Show the progress line below the header.],
   [`section-divider-background`], [Fill of the section divider slides.],
   [`section-divider-foreground`], [Text fill of the section divider slides.],
-  [`font`, `font-size`], [Font families and base text size.],
-  [`aspect-ratio`], [Slide proportions, such as `"16-9"` or `"4-3"`.],
-  [`progress-bar`], [Show the progress line below the header.],
 )
 
 Pass `title`, `subtitle`, `author`, `institution`, `contact`, or `date` to `title-slide` to replace it on that slide only.

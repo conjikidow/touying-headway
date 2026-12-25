@@ -8,13 +8,13 @@
 
 #show: headway-theme.with(
   logo: (main: text(size: 1.2em, weight: "bold")[Project Office]),
+  section-title-band: false,
   footer: (
     columns: (20%, 1fr, 20%),
     left: [Internal],
     background: none,
     foreground: muted,
   ),
-  section-title-band: false,
   section-divider: false,
   config-colors(
     primary: rgb("#a78bfa"),
@@ -26,11 +26,11 @@
   ),
   config-info(
     title: [Sample Project: Quarterly Update],
-    subtitle: [An Example Update with Fictional Content],
     short-title: [Sample Project],
+    subtitle: [An Example Update with Fictional Content],
     author: [Project Team],
-    institution: [Project Office],
     date: datetime(year: 2026, month: 10, day: 8),
+    institution: [Project Office],
   ),
 )
 

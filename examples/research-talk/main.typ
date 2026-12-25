@@ -4,6 +4,9 @@
 #let cetz-canvas = touying-reduce.with(cetz)
 
 #show: headway-theme.with(
+  aspect-ratio: "4-3",
+  font: "New Computer Modern",
+  font-size: 22pt,
   logo: (
     main: [#box(image("logo.svg", height: 1em), baseline: 15%) *Research Group*],
     section-title-band: [#box(image("logo-white.svg", height: 1em), baseline: 15%) *Research Group*],
@@ -12,9 +15,6 @@
     columns: (24%, 1fr, 24%),
     left: footer-author,
   ),
-  font: "New Computer Modern",
-  aspect-ratio: "4-3",
-  font-size: 22pt,
   section-divider: false,
   config-colors(
     primary: rgb("#2d4a3e"),
@@ -23,12 +23,12 @@
   ),
   config-info(
     title: [Adaptive Damping for Iterative Solvers],
-    subtitle: [An Example Talk with Fictional Content],
     short-title: [Adaptive Damping],
+    subtitle: [An Example Talk with Fictional Content],
     author: [Sample Author#super[1] #h(1em) Example Writer#super[2]],
     short-author: [S. Author et al.],
-    institution: [#super[1]Research Group #h(1em) #super[2]Example University],
     date: datetime(year: 2027, month: 3, day: 10),
+    institution: [#super[1]Research Group #h(1em) #super[2]Example University],
   ),
 )
 

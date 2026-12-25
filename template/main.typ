@@ -4,8 +4,8 @@
   config-info(
     title: [Presentation Title],
     author: [Your Name],
-    institution: [Your Institution],
     date: datetime.today(),
+    institution: [Your Institution],
   ),
 )
 
