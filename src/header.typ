@@ -23,22 +23,6 @@
   },
 ))
 
-// Shrinks in the heading style, so Touying first switches to a short heading.
-#let _fitted-heading(level, depth: 9999) = utils.display-current-heading(
-  level: level,
-  depth: depth,
-  style: it => {
-    // A short heading is a dictionary.
-    let location = if type(it) == dictionary { it.heading-location } else { it.location() }
-    _fit-line({
-      if it.numbering != none {
-        numbering(it.numbering, ..counter(heading).at(location)) + h(.3em)
-      }
-      it.body
-    })
-  },
-)
-
 #let _beside-logo(body, logo, foreground) = grid(
   columns: (1fr, auto),
   column-gutter: if logo == none { 0pt } else { 1em },
@@ -79,6 +63,22 @@
     )
   }
 }
+
+// Shrinks in the heading style, so Touying first switches to a short heading.
+#let _fitted-heading(level, depth: 9999) = utils.display-current-heading(
+  level: level,
+  depth: depth,
+  style: it => {
+    // A short heading is a dictionary.
+    let location = if type(it) == dictionary { it.heading-location } else { it.location() }
+    _fit-line({
+      if it.numbering != none {
+        numbering(it.numbering, ..counter(heading).at(location)) + h(.3em)
+      }
+      it.body
+    })
+  },
+)
 
 #let _slide-header(self) = _header-grid(
   self,

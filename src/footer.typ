@@ -1,15 +1,5 @@
 #import "deps.typ": *
 
-/// Footer preset: `short-date` if set, otherwise `date`, formatted as `YYYY-MM-DD` if it is a datetime.
-///
-/// - self (dictionary): The Touying slide configuration.
-/// -> content, str, none
-#let footer-date(self) = if not ("short-date" in self.info) or self.info.short-date == auto {
-  if type(self.info.date) == datetime { self.info.date.display("[year]-[month]-[day]") } else { self.info.date }
-} else {
-  self.info.short-date
-}
-
 /// Footer preset: `short-title` if set, otherwise `title`.
 ///
 /// - self (dictionary): The Touying slide configuration.
@@ -29,6 +19,16 @@
   if type(author) == array { author.at(0, default: none) + if author.len() > 1 { " et al." } } else { author }
 } else {
   self.info.short-author
+}
+
+/// Footer preset: `short-date` if set, otherwise `date`, formatted as `YYYY-MM-DD` if it is a datetime.
+///
+/// - self (dictionary): The Touying slide configuration.
+/// -> content, str, none
+#let footer-date(self) = if not ("short-date" in self.info) or self.info.short-date == auto {
+  if type(self.info.date) == datetime { self.info.date.display("[year]-[month]-[day]") } else { self.info.date }
+} else {
+  self.info.short-date
 }
 
 /// Footer preset: current and total slide numbers, such as `3 / 10`, with appendix slides left out of the total.
