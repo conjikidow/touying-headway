@@ -128,9 +128,9 @@ When every column is `none` or a function that returns `none`, the footer band i
 
 Headway provides these preset functions for the columns:
 
-- `footer-date`: `short-date` if set, otherwise `date`.
 - `footer-title`: `short-title` if set, otherwise `title`.
 - `footer-author`: `short-author` if set, otherwise the first author of `author`, followed by "et al." if there are several.
+- `footer-date`: `short-date` if set, otherwise `date`.
 - `footer-slide-number`: Current and total slide numbers, such as `3 / 10`, with appendix slides left out of the total.
 
 By default, the footer shows the date on the left, the title in the center, and the slide numbers on the right.
