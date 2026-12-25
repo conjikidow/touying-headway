@@ -175,7 +175,7 @@
     self: self,
     header: _notes-header,
     header-fill: none,
-    fill: self.colors.background,
+    fill: if self.colors.background == none { white } else { self.colors.background },
     note-setting: note => {
       set text(size: self.store.font-size, fill: self.colors.foreground)
       block(above: 0pt, pad(x: 1em, note))
