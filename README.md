@@ -87,11 +87,7 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 - `font`: [String, array, dictionary, or `none`] Font families (default: `none`, which keeps the current font).
 - `font-size`: [Length] Base text size (default: `24pt`).
 - `language`: [String] Typst text language (default: `"en"`).
-- `logo`: [Dictionary] Logos by placement (defaults listed below).
-  - `main`: [Content or `none`] Logo on the title slide and regular slides without the band (default: `none`).
-  - `section-title-band`: [Content, `none`, or `auto`] Section title band logo (default: `auto`, which inherits `main`).
-  - `section-divider`: [Content, `none`, or `auto`] Section divider slide logo
-    (default: `auto`, which inherits `section-title-band`).
+- `logo`: [Dictionary] Logos by placement (see [Logo](#logo)).
 - `section-title-band`: [Boolean] Show the section name in a band above the slide title (default: `true`).
 - `progress-bar`: [Boolean] Show the progress line below the header (default: `true`).
 - `footer`: [Dictionary] Footer layout, content, and colors (see [Footer](#footer)).
@@ -101,14 +97,21 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
 - `section-divider-foreground`: [Paint or `auto`] Section divider slide text fill
   (default: `auto`, which uses `on-primary`).
 
+For a gradient on section divider slides, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
+
+For a compact header and a continuous deck, set both `section-title-band` and `section-divider` to `false`.
+
+#### Logo
+
+- `main`: [Content or `none`] Logo on the title slide and regular slides without the section title band (default: `none`).
+- `section-title-band`: [Content, `none`, or `auto`] Section title band logo (default: `auto`, which inherits `main`).
+- `section-divider`: [Content, `none`, or `auto`] Section divider slide logo
+  (default: `auto`, which inherits `section-title-band`).
+
 For example, `logo: (main: image("logo.svg"))` supplies a logo for all placements.
 Use `none` to hide a logo at a placement.
 Logos scale down to fit within `1.1em` in height and one third of the slide width.
 To enlarge a text logo, set its size, such as `logo: (main: text(size: 1.5em)[*Research Lab*])`.
-
-For a gradient on section divider slides, pass `section-divider-background: gradient.linear(navy, teal, angle: 45deg)`.
-
-For a compact header and a continuous deck, set both `section-title-band` and `section-divider` to `false`.
 
 #### Footer
 
