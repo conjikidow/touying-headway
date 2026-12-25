@@ -66,7 +66,6 @@
     outset: 0mm,
     stroke: none,
     align(alignment + horizon, text(fill: foreground, dir: footer-direction, _fit-line({
-      // Keeps each column on one line.
       show linebreak: [ ]
       show parbreak: [ ]
       it
