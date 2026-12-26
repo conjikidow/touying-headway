@@ -143,7 +143,7 @@
       left + horizon,
       {
         show: pad.with(10%)
-        set text(fill: foreground)
+        show: _foreground-rules.with(foreground)
         block(
           breakable: false,
           {
@@ -175,7 +175,9 @@
       footer: self => _footer(self, none, foreground),
     ),
   )
-  touying-slide(self: self, setting: setting, body)
+  // With only the notes shown, the footnotes are laid out on the speaker-note panel in the regular colors.
+  let page-foreground = if self.at("show-only-notes", default: false) { self.colors.foreground } else { foreground }
+  _foreground-rules(page-foreground, touying-slide(self: self, setting: setting, body))
 })
 
 #let _notes(self: none, ..args) = context {
@@ -187,7 +189,8 @@
     header-fill: none,
     fill: if self.colors.background == none { white } else { self.colors.background },
     note-setting: note => {
-      set text(size: self.store.font-size, fill: self.colors.foreground)
+      set text(size: self.store.font-size)
+      show: _foreground-rules.with(self.colors.foreground)
       block(above: 0pt, pad(x: 1em, note))
     },
     preview-setting: preview => place(top + right, box(

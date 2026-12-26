@@ -1,5 +1,5 @@
 // Expected: a title slide and a regular slide in white on black, set for both by one block, then a regular slide in the default colors.
-// On the title slide, the institution, the contact, and the date are white, and on the first regular slide, the body text and the footnote marker and entry text are white too.
+// On the title slide, the institution, the contact, and the date are white, and on the first regular slide, the body text and the footnote marker, separator line, and entry text are white too.
 
 #import "../../../lib.typ": *
 #import "../common.typ": *

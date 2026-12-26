@@ -74,6 +74,7 @@
         set enum(indent: .5em)
 
         show figure.caption: set text(size: .6em)
+        set footnote.entry(separator: context line(length: 30%, stroke: .05em + text.fill))
 
         set table(inset: (x: .5em, y: .3em))
         show: _foreground-rules.with(self.colors.foreground)
