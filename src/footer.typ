@@ -1,4 +1,5 @@
 #import "deps.typ": *
+#import "helpers.typ": _fit-line
 
 /// Footer preset: `short-title` if set, otherwise `title`.
 ///
@@ -64,7 +65,11 @@
     inset: (x: 1em),
     outset: 0mm,
     stroke: none,
-    align(alignment + horizon, text(fill: foreground, dir: footer-direction, it)),
+    align(alignment + horizon, text(fill: foreground, dir: footer-direction, _fit-line({
+      show linebreak: [ ]
+      show parbreak: [ ]
+      it
+    }))),
   )
   show: block.with(width: 100%, height: auto, fill: fill)
   grid(

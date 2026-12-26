@@ -128,6 +128,7 @@ Functions receive the Touying slide configuration as `self`.
 For example, `footer: (center: self => self.info.institution)` displays the institution in the center column.
 Use `footer: (center: none)` to hide the center content and keep the other defaults.
 When every column is `none` or a function that returns `none`, the footer band is left out as well.
+A value too long for its column shrinks to fit.
 
 Headway provides these preset functions for the columns:
 

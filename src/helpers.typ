@@ -6,6 +6,7 @@
     if measure(line).width <= size.width { return line }
   }
   let body = lines.pos().last()
+  if size.width <= 0pt { return body }
   let natural = measure(body)
   box(height: natural.height, align(horizon, scale(
     size.width / natural.width * 100%,
