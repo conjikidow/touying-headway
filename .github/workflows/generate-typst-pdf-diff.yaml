@@ -39,6 +39,7 @@ env:
     examples/tour/main.typ
     examples/research-talk/main.typ
     examples/project-update/main.typ
+    examples/org-theme/main.typ
 
 jobs:
   generate-typst-pdf-diff:

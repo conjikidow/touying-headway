@@ -486,6 +486,7 @@ jobs:
             examples/tour/main.typ
             examples/research-talk/main.typ
             examples/project-update/main.typ
+            examples/org-theme/main.typ
         run: |
           read -r -a target_files <<< "${TYPST_TARGET_FILES}"
           for file in "${target_files[@]}"; do
