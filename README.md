@@ -296,6 +296,11 @@ With the wrapper above:
   so a presentation can change one column, such as `footer: (left: footer-date)`, and keep the others.
   It does not do the same for `logo`, since an organization rarely changes its logo for one presentation.
 
+You can publish such a wrapper as a theme of your own, for example on Typst Universe.
+As long as it only imports Headway and copies none of its MIT-licensed files,
+it does not have to include Headway's license notice.
+This holds even if it starts from the [organization theme example](examples/org-theme/org-theme.typ), which is under MIT-0 (see [License](#license)).
+
 ## License
 
 The theme and all other files are licensed under the [MIT License](LICENSE-MIT),
