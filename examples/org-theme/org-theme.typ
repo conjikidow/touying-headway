@@ -1,12 +1,11 @@
 #import "../../lib.typ": *
 
-#let org-theme(logo: (:), footer: (:), ..args, body) = headway-theme(
+#let org-theme(footer: (:), ..args, body) = headway-theme(
   font: "New Computer Modern",
   logo: (
     main: image("org-logo.svg"),
     section-title-band: image("org-logo-white.svg"),
-  )
-    + logo,
+  ),
   footer: (
     columns: (15%, 1fr, 15%),
     left: [example.org],
