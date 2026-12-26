@@ -1,6 +1,6 @@
 #import "deps.typ": *
 #import "footer.typ": _default-footer
-#import "helpers.typ": _assert-known-keys
+#import "helpers.typ": _assert-known-keys, _foreground-rules
 #import "slides.typ": _notes, new-section-slide, slide
 
 /// Applies the Headway theme, as in `#show: headway-theme.with(..)`.
@@ -65,9 +65,7 @@
         set text(
           lang: language,
           size: font-size,
-          fill: self.colors.foreground,
         )
-        show heading: set text(fill: self.colors.foreground)
 
         set list(
           indent: .5em,
@@ -77,21 +75,8 @@
 
         show figure.caption: set text(size: .6em)
 
-        let frame(color) = (x, y) => (
-          left: 0pt,
-          right: 0pt,
-          top: if y == 0 {
-            2pt + color
-          } else if y == 1 {
-            1pt + color
-          } else {
-            0pt
-          },
-          bottom: 2pt + color,
-        )
-        set table(inset: (x: .5em, y: .3em), stroke: frame(self.colors.foreground))
-        set table.hline(stroke: 1pt + self.colors.foreground)
-        set table.vline(stroke: 1pt + self.colors.foreground)
+        set table(inset: (x: .5em, y: .3em))
+        show: _foreground-rules.with(self.colors.foreground)
 
         body
       },
