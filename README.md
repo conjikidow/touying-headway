@@ -249,6 +249,58 @@ Alerts appear in bold in the `accent` color from `config-colors(...)`.
 To change their style, pass a function to `config-methods(alert: ...)`.
 For example, `config-methods(alert: (self: none, it) => text(fill: self.colors.accent, it))` shows alerts in color only.
 
+## Building your own theme
+
+To give an organization's presentations a shared look, such as its logo, colors, and footer,
+wrap `headway-theme` in a theme of your own:
+
+```typ no-run
+#import "@preview/touying-headway:0.1.0": *
+
+#let my-theme(footer: (:), ..args, body) = headway-theme(
+  font: "...",
+  logo: (
+    main: image("logo.svg"),
+    section-title-band: image("logo-white.svg"),
+  ),
+  footer: (...) + footer,
+  config-colors(...),
+  config-info(institution: [...]),
+  ..args,
+  body,
+)
+```
+
+A presentation then imports this file in place of Headway, and the import brings along everything Headway provides:
+
+```typ no-run
+#import "my-theme.typ": *
+
+#show: my-theme.with(
+  config-info(
+    title: [...],
+    author: [...],
+  ),
+)
+```
+
+For a complete wrapper with fictional logos, see the [organization theme example](examples/org-theme/main.pdf) ([wrapper](examples/org-theme/org-theme.typ), [presentation](examples/org-theme/main.typ)).
+
+How much a presentation can change is up to the author of the wrapper.
+With the wrapper above:
+
+- Theme options a presentation passes, such as `font`, replace the wrapper's, because `..args` comes after them.
+- Its `config-colors(...)` and `config-info(...)` replace only the fields they set.
+- A dictionary option such as `logo` replaces the wrapper's whole dictionary, because `..args` passes it as is.
+  The wrapper takes `footer` as a parameter instead and adds it to its own with `+`,
+  so a presentation can change one column, such as `footer: (left: footer-date)`, and keep the others.
+  It does not do the same for `logo`, since an organization rarely changes its logo for one presentation.
+
+You can publish such a wrapper as a theme of your own, for example on Typst Universe.
+As long as it only imports Headway and copies none of its MIT-licensed files,
+it does not have to include Headway's license notice.
+This holds even if it starts from the [organization theme example](examples/org-theme/org-theme.typ), which is under MIT-0 (see [License](#license)).
+
 ## License
 
 The theme and all other files are licensed under the [MIT License](LICENSE-MIT),

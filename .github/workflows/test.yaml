@@ -57,6 +57,8 @@ jobs:
               - 'tests/*'
             tests:
               - 'tests/**'
+            wrapper_example:
+              - 'examples/org-theme/**'
             template:
               - 'template/**'
               - 'scripts/template.sh'
@@ -68,6 +70,7 @@ jobs:
           SHARED_MODIFIED: ${{ steps.changed-files.outputs.shared_any_modified }}
           TEST_HELPERS_MODIFIED: ${{ steps.changed-files.outputs.test_helpers_any_modified }}
           MODIFIED_TEST_FILES: ${{ steps.changed-files.outputs.tests_all_modified_files }}
+          WRAPPER_EXAMPLE_MODIFIED: ${{ steps.changed-files.outputs.wrapper_example_any_modified }}
         run: |
           mapfile -t misplaced_tests < <(find tests -maxdepth 2 -name test.typ)
           if [[ ${#misplaced_tests[@]} -gt 0 ]]; then
@@ -88,6 +91,9 @@ jobs:
                 suites+=("${suite}")
               fi
             done
+          fi
+          if [[ ${WRAPPER_EXAMPLE_MODIFIED} == 'true' && " ${suites[*]} " != *' wrapper '* ]]; then
+            suites+=('wrapper')
           fi
           suites_json="$(jq --null-input --compact-output --args '$ARGS.positional' "${suites[@]}")"
           echo "suites=${suites_json}" >> "${GITHUB_OUTPUT}"
