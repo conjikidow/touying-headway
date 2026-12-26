@@ -85,6 +85,12 @@
   },
 )
 
+// A bare `==` starts a slide whose title is empty.
+#let _has-slide-title(depth: 9999) = {
+  let current = utils.current-heading(level: 2, depth: depth)
+  current != none and (current.body != [] or current.numbering != none)
+}
+
 #let _slide-header(self) = _header-grid(
   self,
   _band-row(
@@ -96,7 +102,12 @@
   ),
   _title-row(
     self,
-    utils.call-or-display(self, _fitted-heading(2)),
+    if self.store.section-title-band {
+      // Keeps the height of the row without a slide title.
+      context if _has-slide-title() { _fitted-heading(2) } else { hide[X] }
+    } else {
+      _fitted-heading(2)
+    },
     self.store.logo.main,
     self.colors.foreground,
   ),
@@ -154,7 +165,7 @@
     context if title-slide {
       let title = _title-slide-title()
       if title == none { blank } else { text(weight: "bold", _fit-line(title)) }
-    } else if utils.current-heading(level: 2, depth: self.slide-level) == none {
+    } else if not _has-slide-title(depth: self.slide-level) {
       blank
     } else {
       text(weight: "bold", _fitted-heading(2, depth: self.slide-level))
