@@ -1,5 +1,5 @@
 // Expected: a first slide with a black background and white footer text, then a slide with the default white background and dark footer text.
-// On the first slide, the body text, the heading, the rules of the table, and the footnote marker and entry text are white, and on the second they are dark.
+// On the first slide, the body text, the heading, the rules of the table, and the footnote marker, separator line, and entry text are white, and on the second they are dark.
 
 #import "../../../lib.typ": *
 #import "../common.typ": *
