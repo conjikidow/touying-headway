@@ -35,3 +35,23 @@
     )
   }
 }
+
+#let _foreground-rules(foreground, body) = {
+  set text(fill: foreground)
+  show heading: set text(fill: foreground)
+  set table(stroke: (x, y) => (
+    left: 0pt,
+    right: 0pt,
+    top: if y == 0 {
+      2pt + foreground
+    } else if y == 1 {
+      1pt + foreground
+    } else {
+      0pt
+    },
+    bottom: 2pt + foreground,
+  ))
+  set table.hline(stroke: 1pt + foreground)
+  set table.vline(stroke: 1pt + foreground)
+  body
+}

@@ -1,7 +1,7 @@
 #import "deps.typ": *
 #import "footer.typ": _default-footer, _footer
 #import "header.typ": _notes-header, _slide-header, _titleless-header
-#import "helpers.typ": _assert-known-keys, _shrink-to-fit
+#import "helpers.typ": _assert-known-keys, _foreground-rules, _shrink-to-fit
 
 /// Regular slide, with the header, the progress line, and the footer.
 ///
@@ -42,7 +42,7 @@
       },
     ),
   )
-  touying-slide(
+  let body = touying-slide(
     self: self,
     config: config,
     repeat: repeat,
@@ -50,6 +50,7 @@
     composer: composer,
     ..bodies,
   )
+  _foreground-rules(merged.colors.foreground, body)
 })
 
 /// Title slide, which shows the title, subtitle, author, institution, contact, and date from `config-info`.
@@ -115,7 +116,7 @@
       ),
     ),
   )
-  touying-slide(self: self, body)
+  _foreground-rules(self.colors.foreground, touying-slide(self: self, body))
 })
 
 /// Section divider slide, which Touying inserts at the start of each section when `section-divider` is `true`.
