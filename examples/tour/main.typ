@@ -151,12 +151,12 @@ Set one logo for every placement, or override it for the band and the divider sl
     rect(width: 100%, height: 2em, fill: self.colors.at(name), stroke: .5pt + self.colors.foreground),
     text(size: .6em, raw(name)),
   )
-  [Six colors style every slide.]
+  [Five colors style every slide.]
   v(.5em)
   grid(
-    columns: (1fr,) * 6,
+    columns: (1fr,) * 5,
     gutter: .6em,
-    ..("primary", "secondary", "accent", "background", "foreground", "on-primary").map(swatch),
+    ..("primary", "accent", "background", "foreground", "on-primary").map(swatch),
   )
   v(.5em)
   [Change them with `config-colors`, and read them in a slide body written as a function of `self`:]

@@ -144,8 +144,7 @@ Use the presets in any column, such as `footer: (columns: (1fr, 32%, 18%), left:
 
 Pass these fields to `config-colors(...)`.
 
-- `primary`: [Color] Section title band, footer, and filled progress line (default: `rgb("#1f3b5c")`).
-- `secondary`: [Color] Base color of the unfilled progress line (default: `rgb("#8fb3d1")`).
+- `primary`: [Color] Section title band, footer, and progress line (default: `rgb("#1f3b5c")`).
 - `accent`: [Paint] Alert text (default: `rgb("#c8402a")`).
 - `background`: [Paint or `none`] Background for the title slide and regular slides (default: `white`).
 - `foreground`: [Paint] Main text (default: `rgb("#1c2430")`).
