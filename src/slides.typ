@@ -147,9 +147,15 @@
         block(
           breakable: false,
           {
-            {
+            context {
               set text(size: 1.5em, weight: "bold")
-              utils.display-current-heading(level: level, numbered: numbered)
+              let current = utils.current-heading(level: level)
+              if current != none {
+                if numbered and current.numbering != none {
+                  numbering(current.numbering, ..counter(heading).at(current.location())) + h(.3em)
+                }
+                current.body
+              }
             }
             parbreak()
             body
