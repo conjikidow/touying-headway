@@ -1,5 +1,5 @@
 #import "deps.typ": *
-#import "helpers.typ": _fit-line
+#import "helpers.typ": _background-tint, _fit-line
 
 #let _band-row-gutter = 5mm / 24pt * 1em
 #let _row-gutter = 1mm / 24pt * 1em
@@ -115,7 +115,7 @@
     components.progress-bar(
       height: 2pt,
       self.colors.primary,
-      self.colors.secondary.lighten(50%),
+      _background-tint(self, self.colors.primary, contrast: 2),
     )
   },
 )

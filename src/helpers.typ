@@ -36,6 +36,16 @@
   }
 }
 
+#let _background-tint(self, base, contrast: 1) = {
+  let background = if type(self.colors.background) == color { self.colors.background } else { white }
+  let lightness(c) = oklch(c).components().first() / 100%
+  // Step away from the background, more on darker ones, but at most halfway to the base.
+  let step = contrast * (0.06 + (1 - lightness(background)) * 0.12)
+  let distance = calc.abs(lightness(base) - lightness(background))
+  let ratio = if distance == 0 { 0.5 } else { calc.min(0.5, step / distance) }
+  color.mix((base, ratio * 100%), (background, (1 - ratio) * 100%), space: oklab)
+}
+
 #let _foreground-rules(foreground, body) = {
   set text(fill: foreground)
   show heading: set text(fill: foreground)
