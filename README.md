@@ -69,7 +69,6 @@ Pass `config-colors(...)` and `config-info(...)` as positional arguments in the 
   section-divider-foreground: white,
   config-colors(
     primary: rgb("#234359"),
-    secondary: rgb("#4e809b"),
     accent: rgb("#973d5f"),
   ),
   config-info(
@@ -234,8 +233,7 @@ To pick colors from the theme, so that they follow `config-colors(...)`, write t
 ```typ no-run
 #slide(self => content-block(
   title: [Next step],
-  color: self.colors.secondary,
-  title-color: self.colors.foreground,
+  color: self.colors.accent,
 )[
   Run the same benchmark on a larger dataset.
 ])

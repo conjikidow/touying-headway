@@ -9,7 +9,6 @@
   config-common(show-only-notes: true),
   config-colors(
     primary: rgb("#facc15"),
-    secondary: rgb("#713f12"),
     accent: rgb("#38bdf8"),
     background: rgb("#111111"),
     foreground: rgb("#f5f5f5"),

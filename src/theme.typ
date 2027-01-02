@@ -88,7 +88,6 @@
     ),
     config-colors(
       primary: rgb("#1f3b5c"),
-      secondary: rgb("#8fb3d1"),
       accent: rgb("#c8402a"),
       background: white,
       foreground: rgb("#1c2430"),
