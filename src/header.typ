@@ -4,6 +4,8 @@
 #let _band-row-gutter = 5mm / 24pt * 1em
 #let _row-gutter = 1mm / 24pt * 1em
 
+#let _header-height(section-title-band) = if section-title-band { 4.8em } else { 3em }
+
 #let _header-logo-slot(self, logo, foreground) = align(horizon + right, box(
   height: 1.7em,
   if logo != none {
@@ -212,5 +214,5 @@
       block(height: 2pt),
     ),
   )
-  block(height: self.page.margin.top, strip)
+  block(height: _header-height(self.store.section-title-band), strip)
 }
