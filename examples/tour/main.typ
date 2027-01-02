@@ -178,8 +178,7 @@ Set one logo for every placement, or override it for the band and the divider sl
     ],
     content-block(
       title: [Next Step],
-      color: self.colors.secondary,
-      title-color: self.colors.foreground,
+      color: self.colors.accent,
     )[
       Try the layout on a longer presentation.
     ],
@@ -188,8 +187,7 @@ Set one logo for every placement, or override it for the band and the divider sl
   ```typ
   #slide(self => content-block(
     title: [Next Step],
-    color: self.colors.secondary,
-    title-color: self.colors.foreground,
+    color: self.colors.accent,
   )[Try the layout on a longer presentation.])
   ```
 ])
@@ -304,7 +302,7 @@ $
       )
       content(name, text(fill: text-fill, weight: "bold", label))
     }
-    stage(0, "draft", [Draft], self.colors.secondary, text-fill: self.colors.foreground)
+    stage(0, "draft", [Draft], rgb("#8fb3d1"), text-fill: self.colors.foreground)
     (pause,)
     line(
       "draft.east",

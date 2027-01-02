@@ -15,7 +15,6 @@
     + footer,
   config-colors(
     primary: rgb("#7b2335"),
-    secondary: rgb("#d8b4bb"),
     accent: rgb("#c9962b"),
   ),
   config-info(institution: [Sample Institute]),
