@@ -1,5 +1,6 @@
 #import "deps.typ": *
 #import "footer.typ": _default-footer
+#import "header.typ": _header-height
 #import "helpers.typ": _assert-known-keys, _foreground-rules
 #import "slides.typ": _notes, new-section-slide, slide
 
@@ -46,7 +47,7 @@
       header-ascent: 0em,
       footer-descent: 0em,
       margin: (
-        top: if section-title-band { 4.8em } else { 3em },
+        top: _header-height(section-title-band),
         bottom: 1.25em,
         x: 1em,
       ),
